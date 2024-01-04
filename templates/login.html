@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+</head>
+<body>
+    <h1>Log In</h1>
+    <!-- Your login form goes here -->
+    <form method="post" action="{{ url_for('login') }}">
+        <!-- Form fields go here -->
+        <input type="submit" value="Log In">
+    </form>
+    <p><a href="{{ url_for('signup') }}">Don't have an account? Sign Up</a></p>
+</body>
+</html>
