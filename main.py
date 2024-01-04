@@ -4,20 +4,13 @@ app = Flask(__name__)
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('login.html')
 
 @app.route('/locator')
 def storeselector():
     return render_template('storeselector.html')
 
-if __name__ == "__main__":
-    app.run(debug=True)
-
-# User Authentication from here onwards
-    
-@app.route('/')
-def home():
-    return render_template('index.html')
+# User Authentication from here onwards 
 
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
@@ -42,8 +35,10 @@ def account():
     # Implement logic to fetch and display user account information
     return render_template('account.html')
 
-if __name__ == '__main__':
-    app.run(debug=True)
-
 
 # End of User Authentication
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
