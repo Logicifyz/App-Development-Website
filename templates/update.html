@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Update Page</title>
+{% endblock %}
+
+{% block body %}
+<h1>Update Page</h1>
+<a href="/Stockpage" id="Back">Back</a>
+<form action="/update/{{stock.id}}" method="POST">
+    <label for="ID">Input Stock name:</label>
+    <input type="text" name="ID" id="ID" required>
+    <label for="Quantity">Input Stock Quantity:</label>
+    <input type="number" name="Quantity" id="Quantity" min="1" max="100000" required>
+    <label for="Expiry">Input Stock Expiry Date:</label>
+    <input type="date" name = "Expiry" id = "Expiry" required>
+    <input type="submit" value="Submit">    
+</form>
+<style>
+    table{
+        margin-left: auto;
+        margin-right: auto;
+        border-collapse: collapse;
+    }
+</style>
+{% endblock %}
