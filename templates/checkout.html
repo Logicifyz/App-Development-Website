@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Complete your purchase</title>
+{% endblock %}
+
+
+
+
+{% block body %}
+
+<div class="container">
+
+    <form action="/process_checkout" method="post">
+
+        <div class="row">
+
+            <div class="col">
+
+                <h3 class="title">billing address</h3>
+
+                <div class="inputBox">
+                    <span>Full Name :</span>
+                    <input type="text" name="full_name" placeholder="Joe Ong Jun Yang" required>
+                </div>
+                <div class="inputBox">
+                    <span>Email :</span>
+                    <input type="email" name="email" placeholder="example@example.com" required>
+                </div>
+                <div class="inputBox">
+                    <span>Address :</span>
+                    <input type="text" name="address" placeholder="" required>
+                </div>
+                <div class="inputBox">
+                    <span>City :</span>
+                    <input type="text" name="city" placeholder="Singapore" required>
+                </div>
+
+                <div class="flex">
+                    <div class="inputBox">
+                        <span>State :</span>
+                        <input type="text" name="state" placeholder="Singapore" required>
+                    </div>
+                    <div class="inputBox">
+                        <span>Zip Code :</span>
+                        <input type="text" name="zip_code" placeholder="770880" required>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <h3 class="title">Payment</h3>
+
+                <div class="inputBox">
+                    <span>Cards accepted :</span>
+                    <img src="static/images/card_img.png" alt="">
+                </div>
+                <div class="inputBox">
+                    <span>Name on Card :</span>
+                    <input type="text" name="card_name" placeholder="Joe Ong Jun Yang" required>
+                </div>
+                <div class="inputBox">
+                    <span>Credit/Debit Card Number :</span>
+                    <input type="number" name="card_number" placeholder="4242 4242 4242 4242" required>
+                </div>
+                <div class="inputBox">
+                    <span>Expiring Month :</span>
+                    <input type="text" name="expiry_month" placeholder="January" required>
+                </div>
+
+                <div class="flex">
+                    <div class="inputBox">
+                        <span>Expiring Year :</span>
+                        <input type="number" name="expiry_year" placeholder="2026" required>
+                    </div>
+                    <div class="inputBox">
+                        <span>CVV :</span>
+                        <input type="text" name="cvv" placeholder="123" required>
+                    </div>
+                </div>
+
+            </div>
+    
+        </div>
+
+        <input type="submit" value="proceed to checkout" class="submit-btn">
+
+    </form>
+
+</div>
+
+{% endblock %}
