@@ -12,7 +12,7 @@
     </tr>
 {% for stock in stocks %}
     <tr>
-        <td>{{ stock.content }}</td>
+        <td>{{ stock.item }}</td>
         <td>{{ stock.quantity }}</td>
         <td>{{ stock.expiry.date() }}</td>
         <td><a href="/delete/{{stock.id}}">Delete</a>
@@ -23,12 +23,12 @@
 </table>
 <br>
 <form action="/Stockpage" method="POST">
-    <label for="ID">Input Stock name:</label>
-    <input type="text" name="ID" id="ID" required>
-    <label for="Quantity">Input Stock Quantity:</label>
-    <input type="number" name="Quantity" id="Quantity" min="1" max="100000" required>
-    <label for="Expiry">Input Stock Expiry Date:</label>
-    <input type="date" name = "Expiry" id = "Expiry" required>
+    <label for="item">Input Stock name:</label>
+    <input type="text" name="item" id="item" required>
+    <label for="quantity">Input Stock Quantity:</label>
+    <input type="number" name="quantity" id="quantity" min="1" max="100000" required>
+    <label for="expiry">Input Stock Expiry Date:</label>
+    <input type="date" name = "expiry" id = "expiry" required>
     <input type="submit" value="Submit">
 </form>
 <style>
