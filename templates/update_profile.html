@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile</title>
+</head>
+<body>
+    <h1>Update Profile</h1>
+    
+    <form method="POST" action="{{ url_for('update_profile') }}">
+        {{ form.csrf_token }}
+        {{ form.hidden_tag() }}
+
+        <label for="address">Address:</label>
+        {{ form.address }}
+        <br>
+
+        <label for="phoneno">Phone Number:</label>
+        <input type="text" name="phoneno" id="phoneno" pattern="\d{8}" title="Phone number must be 8 digits long" placeholder="Phone Number" required>
+
+        <br>
+
+        {{ form.submit }}
+    </form>
+</body>
+</html>
