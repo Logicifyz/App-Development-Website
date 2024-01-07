@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request,redirect
+from flask import Flask, render_template,request,redirect
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 
@@ -17,11 +17,11 @@ class Todo(db.Model):
     def __repr__(self):
         return f"<Task %r{self.id}>"
 
-@app.route('/')
-def index():
-    return render_template('index.html')
+#@app.route('/')
+#def index():
+    #return render_template('index.html')
 
-@app.route('/Stockpage', methods=['POST', 'GET'])
+@app.route('/', methods=['POST', 'GET'])
 def Stockpage():
     db.create_all()
     if request.method == "POST":
@@ -34,7 +34,7 @@ def Stockpage():
         try:
             db.session.add(new_task)
             db.session.commit()
-            return redirect('/Stockpage')
+            return redirect('/')
         except:
             return "There was an issue adding your stock"
     else:
@@ -47,7 +47,7 @@ def delete(id):
     try:
         db.session.delete(stock_delete)
         db.session.commit()
-        return redirect('/Stockpage')
+        return redirect('/')
     except:
         return "There was a problem deleting your stock"
 @app.route('/update/<int:id>', methods=['GET', 'POST'])
@@ -55,13 +55,13 @@ def update(id):
     stock = Todo.query.get(id)
 
     if request.method == 'POST':
-        stock.item = request.form['id']
+        stock.item = request.form['item']
         stock.quantity = request.form['quantity']
         stock.expiry = datetime.strptime(request.form['expiry'], "%Y-%m-%d").date()
 
         try:
             db.session.commit()
-            return redirect('/Stockpage')
+            return redirect('/')
         except:
             return "There was an error updating your stock"
     else:
