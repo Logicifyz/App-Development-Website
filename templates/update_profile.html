@@ -4,9 +4,25 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static\css\update_profile.css">
+
     <title>Update Profile</title>
 </head>
 <body>
+    <nav class="navbar">
+        <div class="container">
+            
+            <a class="navbar-logo" href="/dashboard">Marks & Spencer</a>
+            
+                <div class = "redirects">
+                <a href="{{url_for('logout')}}">Logout</a>
+                <a href="{{url_for('profile')}}">profile</a>
+                </div>
+            
+        </div>
+        <div class = "line"></div>
+    </nav>
+
     <h1>Update Profile</h1>
     
     <form method="POST" action="{{ url_for('update_profile') }}">
@@ -23,6 +39,8 @@
         <br>
 
         {{ form.submit }}
+        <a href="{{url_for('dashboard')}}">Cancel</a>
+
     </form>
 </body>
 </html>

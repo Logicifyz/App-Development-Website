@@ -83,7 +83,6 @@ def login():
         user = User.query.filter_by(email=form.email.data).first()
         if user and Bcrypt.check_password_hash(user.password, form.password.data):
             login_user(user)
-            flash('Login successful!', 'success')
             return redirect(url_for('dashboard'))
         else:
             flash('Invalid email or password', 'error')
@@ -127,18 +126,25 @@ def signup():
     form = signupForm()
 
     if form.validate_on_submit():
-        hashed_password = Bcrypt.generate_password_hash(form.password.data)
-        new_user = User(email=form.email.data, password=hashed_password)
-        db.session.add(new_user)
-        db.session.commit()
+        user = User.query.filter_by(email=form.email.data).first()
+        if not user:
+            hashed_password = Bcrypt.generate_password_hash(form.password.data)
+            new_user = User(email=form.email.data, password=hashed_password)
+            db.session.add(new_user)
+            db.session.commit()
 
 
-        user_id = new_user.id
-        new_userprofile = Userprofile(email=form.email.data, address="", phoneno= "",user_id=user_id )
-        db.session.add(new_userprofile)
-        db.session.commit()
+            user_id = new_user.id
+            new_userprofile = Userprofile(email=form.email.data, address="", phoneno= "",user_id=user_id )
+            db.session.add(new_userprofile)
+            db.session.commit()
+            return redirect(url_for('login'))
+        
+        else:
+            flash('Email address already exists', 'error')
+            return redirect(url_for('signup'))
 
-        return redirect(url_for('dashboard'))
+        
 
     return render_template('signup.html', form=form)
 
@@ -159,7 +165,7 @@ def signup():
 
 
 class UpdateProfileForm(FlaskForm):
-    address = StringField('Address', validators=[Optional(), Length(max=100)], render_kw={"placeholder": "Address"})
+    address = StringField('Address', validators=[Optional(), Length(max=100)], render_kw={"placeholder": "Enter Postal Code"})
     phoneno = StringField('Phone Number', validators=[Optional(), Length(max=100)], render_kw={"placeholder": "Phone Number"})
     submit = SubmitField('Update Profile')
 
@@ -180,7 +186,6 @@ def update_profile():
             # Commit changes to the database
             db.session.commit()
 
-            flash('Profile updated successfully!', 'success')
             return redirect(url_for('profile'))
 
     return render_template('update_profile.html', form=form)
@@ -212,10 +217,6 @@ def account_deleted():
     if request.method == 'POST':
         return redirect(url_for('account_deleted'))
     return render_template('account_deleted.html')
-
-
-
-
 
 
 

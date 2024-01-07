@@ -3,16 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static\css\login.css">
+
     <title>Login</title>
 </head>
 <body>
-    Login page
-    <a href="{{ url_for('signup') }}">Don't have an account? Sign Up</a>
+    <nav class="navbar">
+        <div class="container">
+          <a class="navbar-logo" href="/">Marks & Spencer</a>
+        </div>
+        <div class = "line"></div>
+    </nav>
+
+    <div class = "contain">
+    <h1>Login</h1>
+
 
     <form method="POST" action="">
         {{ form.hidden_tag() }}
         {{ form.email }}
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% endwith %} 
         {{ form.password }}
+        <div class="signup_link">
+        <a href="{{ url_for('signup') }}" class="signup_link">Don't have an account? Sign Up</a>
+        </div>
         {{ form.submit }}
     </form>
 </body>

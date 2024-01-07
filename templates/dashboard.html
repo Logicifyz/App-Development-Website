@@ -3,11 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static\css\dashboard.css">
     <title>Dashboard</title>
 </head>
 <body>
-    YAY you logged in!
-    <a href="{{url_for('logout')}}">Logout</a>
-    <a href="{{url_for('profile')}}">profile</a>
+
+    <nav class="navbar">
+        <div class="container">
+            
+            <a class="navbar-logo" href="/dashboard">Marks & Spencer</a>
+            
+                <div class = "redirects">
+                <a href="{{url_for('logout')}}">Logout</a>
+                <a href="{{url_for('profile')}}">profile</a>
+                </div>
+            
+        </div>
+        <div class = "line"></div>
+    </nav>
+
 </body>
 </html>
