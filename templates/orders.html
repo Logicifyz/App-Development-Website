@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block head %}
+  <title>Orders</title>
+{% endblock %}
+
+{% block body %}
+
+<div class="container">
+  <h2>All Orders</h2>
+
+  {% if orders %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>City</th>
+          <th>State</th>
+          <th>Zip Code</th>
+          <th>Card Used</th>
+          <th>Expiration Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.full_name }}</td>
+            <td>{{ order.email }}</td>
+            <td>{{ order.address }}</td>
+            <td>{{ order.city }}</td>
+            <td>{{ order.state }}</td>
+            <td>{{ order.zip_code }}</td>
+            <td>{{ order.card_name }} (ending in {{ order.card_number[-4:] }})</td>
+            <td>{{ order.expiry_month }} {{ order.expiry_year }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No orders found.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
