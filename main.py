@@ -10,9 +10,11 @@ db = SQLAlchemy(app)
 class Todo(db.Model):
     id = db.Column(db.Integer, primary_key = True)
     item = db.Column(db.String(200), nullable = False)
-    quantity = db.Column(db.String(200), nullable = False)
+    stock_number = db.Column(db.String(200), nullable = False)
     expiry = db.Column(db.DateTime, nullable = False)
-    date_created = db.Column(db.DateTime, default = datetime.utcnow)
+    description = db.Column(db.String(200), nullable = False)
+    price = db.Column(db.Integer, nullable = False)
+    date_created = db.Column(db.DateTime, default = datetime.utcnow)    
 
     def __repr__(self):
         return f"<Task %r{self.id}>"
@@ -26,10 +28,12 @@ def Stockpage():
     db.create_all()
     if request.method == "POST":
         content1 = request.form['item']
-        content2 = request.form['quantity']
+        content2 = request.form['stock_number']
         content3 = request.form['expiry']
+        content4 = request.form['price']
+        content5 = request.form['description']
         expiry_date = datetime.strptime(content3, "%Y-%m-%d").date()
-        new_task = Todo(item=content1, quantity=content2, expiry=expiry_date)
+        new_task = Todo(item=content1, stock_number=content2, expiry=expiry_date, price=content4, description=content5)
 
         try:
             db.session.add(new_task)
@@ -56,8 +60,10 @@ def update(id):
 
     if request.method == 'POST':
         stock.item = request.form['item']
-        stock.quantity = request.form['quantity']
+        stock.stock_number = request.form['stock_number']
         stock.expiry = datetime.strptime(request.form['expiry'], "%Y-%m-%d").date()
+        stock.price = request.form['price']
+        stock.description = request.form['description']
 
         try:
             db.session.commit()
