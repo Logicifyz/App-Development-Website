@@ -16,18 +16,18 @@ with app.app_context():
     db.drop_all()
     db.create_all()
     if db.session.query(Product).count() == 0:
-        product1 = Product(name='Product 1', description='Description for Product 1', price=19.99, in_stock='10', product_picture='picture1.jpg')
-        product2 = Product(name='Product 2', description='Description for Product 2', price=29.99, in_stock='5', product_picture='picture2.jpg')
-        product3 = Product(name='Product 3', description='Description for Product 3', price=50.99, in_stock='4', product_picture='picture3.jpg')
-        product4 = Product(name='Product 4', description='Description for Product 3', price=50.99, in_stock='4', product_picture='picture3.jpg') 
-        product5 = Product(name='Product 5', description='Description for Product 3', price=50.99, in_stock='4', product_picture='picture3.jpg')
-        product6 = Product(name='Product 6', description='Description for Product 3', price=50.99, in_stock='4', product_picture='picture3.jpg') 
+        product1 = Product(item='Product 1', description='Description for Product 1', price=19.99, stock_number='10', product_picture='"D:\schoolwork\sem 2\App development project\App-Development-Website\picture1.jpeg"')
+        #product2 = Product(item='Product 2', description='Description for Product 2', price=29.99, in_stock='5', product_picture='picture2.jpg')
+        #product3 = Product(item='Product 3', description='Description for Product 3', price=50.99, in_stock='4', product_picture='picture3.jpg')
+        #product4 = Product(item='Product 4', description='Description for Product 3', price=50.99, in_stock='4', product_picture='picture3.jpg') 
+        #product5 = Product(item='Product 5', description='Description for Product 3', price=50.99, in_stock='4', product_picture='picture3.jpg')
+        #product6 = Product(item='Product 6', description='Description for Product 3', price=50.99, in_stock='4', product_picture='picture3.jpg') 
         db.session.add(product1)
-        db.session.add(product2)
-        db.session.add(product3)
-        db.session.add(product4)
-        db.session.add(product5)
-        db.session.add(product6)
+        #db.session.add(product2)
+        #db.session.add(product3)
+        #db.session.add(product4)
+        #db.session.add(product5)
+        #db.session.add(product6)
 
         db.session.commit()
 
@@ -62,6 +62,8 @@ def customer_interface():
             db.session.commit()
 
     products = Product.query.all()
+
+    
     return render_template('customer.html', products=products)
 
 app.register_blueprint(cart_bp)

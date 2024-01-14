@@ -9,11 +9,12 @@
 
     {% for product in products %}
         <div>
-            <h3>{{ product.name }}</h3>
+            <h3>{{ product.item }}</h3>
+            <img src="{{ product.product_picture }}">
             <p>Product ID: {{ product.id }}</p>
             <p>Description: {{ product.description }}</p>
             <p>Price: ${{ product.price }}</p>
-            <p>In Stock: {{ product.in_stock }} items</p>
+            <p>In Stock: {{ product.stock_number }} items</p>
             <hr>
         </div>
         <div>
