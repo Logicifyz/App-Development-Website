@@ -22,7 +22,7 @@ def storeselector():
 db = SQLAlchemy()
 DB_NAME = "database.db"
 
-def create_app():
+def create_app():              
     app = Flask(__name__)
     app.config['SECRET_KEY'] = 'hjshjhdjah kjshkjdhjs'
     app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{DB_NAME}'
@@ -56,7 +56,7 @@ class Userprofile(UserMixin, db.Model):
     address = db.Column(db.String(100), nullable = False, unique=False)
     phoneno = db.Column(db.String(100), nullable = False, unique=False)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False, unique = True)
-
+    
 
 
 class signupForm(FlaskForm):
@@ -93,10 +93,10 @@ def logout():
     logout_user()
     return redirect(url_for('home'))
 
-@app.route('/dashboard', methods=['GET', 'POST'])
+@app.route('/index', methods=['GET', 'POST'])
 @login_required
-def dashboard():
-    return render_template('dashboard.html')
+def index():
+    return render_template('index')
 
 
 
