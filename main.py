@@ -83,7 +83,7 @@ def login():
         user = User.query.filter_by(email=form.email.data).first()
         if user and Bcrypt.check_password_hash(user.password, form.password.data):
             login_user(user)
-            return redirect(url_for('dashboard'))
+            return redirect(url_for('index'))
         else:
             flash('Invalid email or password', 'error')
     return render_template('login.html', form=form)
