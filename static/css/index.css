@@ -30,14 +30,14 @@ body {
     background-color: white;
 }
 
-.navbar-logo {
+.navbar-logo{
     text-decoration: none;
     color: black;
     font-size: 1.7em;
     font-weight: 500;
 }
 
-.line {
+.line{
     border-bottom: 1px solid #e6e6e6;
     margin-top: 41.2px;
 }
@@ -50,5 +50,4 @@ body {
     float: right;
     margin-top: 10px;
     margin-right: 20px;
-
 }
