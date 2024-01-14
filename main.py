@@ -45,7 +45,6 @@ def process_checkout():
         expiry_month = request.form['expiry_month']
         expiry_year = request.form['expiry_year']
         cvv = request.form['cvv']
-
         # Create a CheckoutData instance
         checkout_data = CheckoutData(
             full_name=full_name,
