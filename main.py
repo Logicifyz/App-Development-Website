@@ -96,7 +96,7 @@ def logout():
 @app.route('/index', methods=['GET', 'POST'])
 @login_required
 def index():
-    return render_template('index')
+    return render_template('index.html')
 
 
 
