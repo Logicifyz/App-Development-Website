@@ -19,11 +19,11 @@ class Todo(db.Model):
     def __repr__(self):
         return f"<Task %r{self.id}>"
 
-#@app.route('/')
-#def index():
-    #return render_template('index.html')
+@app.route('/')
+def index():
+    return render_template('index.html')
 
-@app.route('/', methods=['POST', 'GET'])
+@app.route('/stock', methods=['POST', 'GET'])
 def Stockpage():
     db.create_all()
     if request.method == "POST":
@@ -51,7 +51,7 @@ def delete(id):
     try:
         db.session.delete(stock_delete)
         db.session.commit()
-        return redirect('/')
+        return redirect('/stock')
     except:
         return "There was a problem deleting your stock"
 @app.route('/update/<int:id>', methods=['GET', 'POST'])
@@ -67,7 +67,7 @@ def update(id):
 
         try:
             db.session.commit()
-            return redirect('/')
+            return redirect('/stock')
         except:
             return "There was an error updating your stock"
     else:

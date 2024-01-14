@@ -6,7 +6,7 @@
 
 {% block body %}
 <h1>Update Page</h1>
-<a href="/" id="Back">Back</a>
+<a href="/stock" id="Back">Back</a>
 <form action="/update/{{ stock.id }}" method="POST">
     <label for="item">Input Stock Name:</label>
     <input type="text" name="item" id="item" value="{{ stock.item }}" required>
