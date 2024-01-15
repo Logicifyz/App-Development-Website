@@ -24,11 +24,7 @@ class CheckoutData(db.Model):
 
 @app.route('/')
 def index():
-    return render_template('index.html')
-
-@app.route('/locator')
-def storeselector():
-    return render_template('storeselector.html')
+    return render_template('login.html')
 
 @app.route('/thankyou')
 def thankyou():
