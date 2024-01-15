@@ -2,19 +2,29 @@
 
 {% block head %}
 
-{% endblock %}
 
+
+{% endblock %}
 {% block body %}
-<!-- HTML !-->
-<a href="/locator" class="button-50" role="button">Locator</a>
-<br>
-<br>
-<br>
-<a href="/process_checkout" class="button-50" role="button">Go to check OUT</a>
-<br>
-<br>
-<br>
-<a href="/orders" class="button-50" role="button">Go to orders</a>
-{% endblock %}
+<nav class="navbar">
+    <div class="container">
+        
+        <a class="navbar-logo" href="/index">Marks & Spencer</a>
+        
+            <div class = "redirects">
+            <a href="{{url_for('logout')}}">Logout</a>
+            <a href="{{url_for('profile')}}">profile</a>
+            </div>
+        
+    </div>
+    <div class = "line"></div>
+</nav>
+<div class="locatortitle">
+    Our Store Locations
+</div>
+<div class="locator">
+    <iframe src="https://my.atlist.com/map/fb38507a-d825-47d4-a470-843325625caf?share=true" allow="geolocation 'self' https://my.atlist.com"  width="85%" height="750px" loading="lazy" frameborder="0" scrolling="no" allowfullscreen></iframe>
+</div>
 
+{% endblock %}
 
