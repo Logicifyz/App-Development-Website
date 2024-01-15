@@ -1,4 +1,4 @@
-from flask import Flask, render_template, url_for, redirect, flash, request
+from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin, LoginManager, login_user, login_required, logout_user, current_user
 from flask_wtf import FlaskForm
@@ -7,34 +7,123 @@ from wtforms.validators import InputRequired, Length, ValidationError, Optional
 from flask_bcrypt import Bcrypt
 
 
+#Zhi yang
 app = Flask(__name__)
-
-@app.route('/')
-def index():
-    return render_template('login.html')
-
-@app.route('/locator')
-def storeselector():
-    return render_template('storeselector.html')
-
-# User Authentication from here onwards 
-
-db = SQLAlchemy()
-DB_NAME = "database.db"
-
-def create_app():              
-    app = Flask(__name__)
-    app.config['SECRET_KEY'] = 'hjshjhdjah kjshkjdhjs'
-    app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{DB_NAME}'
-    db.init_app(app)
-    
-    with app.app_context():
-        db.create_all()
-
-    return app
-
-app = create_app()
+app.secret_key = "justputanything"
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+db = SQLAlchemy(app)
 Bcrypt = Bcrypt(app)
+
+class CheckoutData(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    full_name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), nullable=False)
+    address = db.Column(db.String(255), nullable=False)
+    city = db.Column(db.String(50), nullable=False)
+    state = db.Column(db.String(50), nullable=False)
+    zip_code = db.Column(db.String(10), nullable=False)
+    card_name = db.Column(db.String(100), nullable=False)
+    card_number = db.Column(db.String(16), nullable=False)
+    expiry_month = db.Column(db.String(20), nullable=False)
+    expiry_year = db.Column(db.Integer, nullable=False)
+    cvv = db.Column(db.String(4), nullable=False)
+
+@app.route('/checkout', methods = ['GET','POST'])
+def checkout():
+    return render_template("checkout.html")
+
+
+@app.route('/process_checkout', methods=['GET', 'POST'])
+def process_checkout():
+    if request.method == 'POST':
+        # Get form data
+        full_name = request.form['full_name']
+        email = request.form['email']
+        address = request.form['address']
+        city = request.form['city']
+        state = request.form['state']
+        zip_code = request.form['zip_code']
+        card_name = request.form['card_name']
+        card_number = request.form['card_number']
+        expiry_month = request.form['expiry_month']
+        expiry_year = request.form['expiry_year']
+        cvv = request.form['cvv']
+        # Create a CheckoutData instance
+        checkout_data = CheckoutData(
+            full_name=full_name,
+            email=email,
+            address=address,
+            city=city,
+            state=state,
+            zip_code=zip_code,
+            card_name=card_name,
+            card_number=card_number,
+            expiry_month=expiry_month,
+            expiry_year=expiry_year,
+            cvv=cvv
+        )
+
+        # Add the instance to the database and commit
+        db.session.add(checkout_data)
+        db.session.commit()
+
+        return render_template('confirmation.html', order=checkout_data, success='Checkout successful!')
+
+    return render_template('checkout.html', error='Form submission failed.')
+
+@app.route('/confirmation/<int:order_id>')
+def confirmation(order_id):
+    # Fetch the order details from the database based on the order_id
+    order = CheckoutData.query.get_or_404(order_id)
+    return render_template('confirmation.html', order=order)
+
+@app.route('/orders')
+def view_orders():
+    # Query all orders from the database
+    orders = CheckoutData.query.all()
+    return render_template('orders.html', orders=orders)
+
+@app.route('/edit_order/<int:order_id>', methods=['GET', 'POST'])
+def edit_order(order_id):
+    order = CheckoutData.query.get_or_404(order_id)
+
+    if request.method == 'POST':
+        # Update order with new data
+        order.full_name = request.form['full_name']
+        order.email = request.form['email']
+        order.address = request.form['address']
+        order.city = request.form['city']
+        order.state = request.form['state']
+        order.zip_code = request.form['zip_code']
+        order.card_name = request.form['card_name']
+        order.card_number = request.form['card_number']
+        order.expiry_month = request.form['expiry_month']
+        order.expiry_year = request.form['expiry_year']
+
+        # Check if 'cvv' is present in the form
+        if 'cvv' in request.form:
+            order.cvv = request.form['cvv']
+
+        # Commit the changes to the database
+        db.session.commit()
+
+        return redirect(url_for('view_orders'))
+
+    return render_template('edit_order.html', order=order)
+
+
+@app.route('/delete_order/<int:order_id>', methods=['GET', 'POST'])
+def delete_order(order_id):
+    order = CheckoutData.query.get_or_404(order_id)
+
+    if request.method == 'POST':
+        # Delete the order
+        db.session.delete(order)
+        db.session.commit()
+        return redirect(url_for('view_orders'))
+
+    return render_template('delete_order.html', order=order)
+#end of zy
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -98,28 +187,15 @@ def logout():
 def index():
     return render_template('index.html')
 
-
-
-
-
-
 @app.route('/profile', methods=['GET', 'POST'])
 @login_required
 def profile():
-
-
     user_id = current_user.id
     user_profile = Userprofile.query.filter_by(user_id=user_id).first()
     print(f"Current User ID: {current_user.id}")
     print(f"User Profile: {user_profile}")
 
     return render_template('profile.html', user_profile=user_profile)
-
-
-
-
-
-
 
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
@@ -147,22 +223,6 @@ def signup():
         
 
     return render_template('signup.html', form=form)
-
-
-
-
-
-# End of User Authentication
-
-
-
-
-
-
-
-
-
-
 
 class UpdateProfileForm(FlaskForm):
     address = StringField('Address', validators=[Optional(), Length(max=100)], render_kw={"placeholder": "Enter Postal Code"})
@@ -218,12 +278,9 @@ def account_deleted():
         return redirect(url_for('account_deleted'))
     return render_template('account_deleted.html')
 
+#end of joe
 
-
-
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     with app.app_context():
         db.create_all()
-        app.run(debug=True) 
-    
+        app.run(host="0.0.0.0", port=8000,debug=True)
