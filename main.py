@@ -1,6 +1,6 @@
-from flask import Flask, render_template, session, request, redirect
+from flask import Flask, render_template, session, request, redirect, flash
 from flask_sqlalchemy import SQLAlchemy
-from models import db, Product, CartItem
+from models import db, CartItem
 from cart import cart_bp
 from datetime import datetime
 
@@ -57,27 +57,29 @@ def customer_interface():
 
     if request.method == 'POST':
         product_id = request.form.get('product_id')
-        quantity = int(request.form.get('quantity', 1))
+        requested_quantity = int(request.form.get('quantity', 1))
 
         product = Todo.query.get(product_id)
         if product:
-            cart_item = CartItem.query.filter_by(product_id=product_id, session_id=session['cart_session_id']).first()
+            available_quantity = product.stock_number  
+            if requested_quantity <= int(available_quantity):
+                cart_item = CartItem.query.filter_by(product_id=product_id, session_id=session['cart_session_id']).first()
 
-            if cart_item:
-                cart_item.quantity += quantity
+                if cart_item:
+                    cart_item.quantity += requested_quantity
+                else:
+                    cart_item = CartItem(product_id=product_id, quantity=requested_quantity, session_id=session['cart_session_id'])
+                    db.session.add(cart_item)
+
+                db.session.commit()
             else:
-                cart_item = CartItem(product_id=product_id, quantity=quantity, session_id=session['cart_session_id'])
-                db.session.add(cart_item)
-
-            db.session.commit()
+                flash('Error: Requested quantity exceeds available stock.')
 
     products = Todo.query.all()
 
-    
     return render_template('customer.html', products=products)
 
 app.register_blueprint(cart_bp)
-
 
 
 @app.route('/stock', methods=['POST', 'GET'])
