@@ -1,100 +1,100 @@
 
 
 body {
-    margin: 0;
-    font-family: sans-serif;
+  margin: 0;
+  font-family: sans-serif;
 }
 
 .navbar-logo{
-    text-decoration: none;
-    color: black;
-    font-size: 1.7em;
-    font-weight: 500;
-    font-family: 'Times New Roman', Times, serif;
-    padding-left: 1.5em;
+  text-decoration: none;
+  color: black;
+  font-size: 1.7em;
+  font-weight: 500;
+  font-family: 'Times New Roman', Times, serif;
+  padding-left: 1.5em;
 }
 
 .navigation{
-    background-color: #ffffff;
-    height: 5.5em;
+  background-color: #ffffff;
+  height: 5.5em;
 }
 
 .locatortitle{
-    font-size: 2em;
-    text-align: center;
-    font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 2em;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
 .locator{
-    display: flex;
-    justify-content: center;
-    margin-top:1em;
+  display: flex;
+  justify-content: center;
+  margin-top:1em;
 
 }
 
 footer{
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    font-size: 1em;
-    font-family: 'Times New Roman', Times, serif;
-    text-align: center;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  font-size: 1em;
+  font-family: 'Times New Roman', Times, serif;
+  text-align: center;
 }
 footer a{
-    color: black;
-    text-decoration: none;
+  color: black;
+  text-decoration: none;
 }
 
 /* CSS */
 .button-50 {
-    appearance: button;
-    background-color: #000;
-    background-image: none;
-    border: 1px solid #000;
-    border-radius: 4px;
-    box-shadow: #fff 4px 4px 0 0,#000 4px 4px 0 1px;
-    box-sizing: border-box;
-    color: #fff;
-    cursor: pointer;
-    display: inline-block;
-    font-family: ITCAvantGardeStd-Bk,Arial,sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    overflow: visible;
-    padding: 12px 30px;
-    text-align: center;
-    text-transform: none;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
-    vertical-align: middle;
-    white-space: nowrap;
-    text-decoration: none;
-    
-  }
+  appearance: button;
+  background-color: #000;
+  background-image: none;
+  border: 1px solid #000;
+  border-radius: 4px;
+  box-shadow: #fff 4px 4px 0 0,#000 4px 4px 0 1px;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  font-family: ITCAvantGardeStd-Bk,Arial,sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  overflow: visible;
+  padding: 12px 30px;
+  text-align: center;
+  text-transform: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-decoration: none;
   
-  .button-50:focus {
-    text-decoration: none;
+}
+
+.button-50:focus {
+  text-decoration: none;
+}
+
+.button-50:hover {
+  text-decoration: none;
+}
+
+.button-50:active {
+  box-shadow: rgba(0, 0, 0, .125) 0 3px 5px inset;
+  outline: 0;
+}
+
+.button-50:not([disabled]):active {
+  box-shadow: #fff 2px 2px 0 0, #000 2px 2px 0 1px;
+  transform: translate(2px, 2px);
+}
+
+@media (min-width: 768px) {
+  .button-50 {
+    padding: 12px 50px;
   }
-  
-  .button-50:hover {
-    text-decoration: none;
-  }
-  
-  .button-50:active {
-    box-shadow: rgba(0, 0, 0, .125) 0 3px 5px inset;
-    outline: 0;
-  }
-  
-  .button-50:not([disabled]):active {
-    box-shadow: #fff 2px 2px 0 0, #000 2px 2px 0 1px;
-    transform: translate(2px, 2px);
-  }
-  
-  @media (min-width: 768px) {
-    .button-50 {
-      padding: 12px 50px;
-    }
-  }
+}

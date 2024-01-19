@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Stock Page</title>
+{% endblock %}
+
+{% block body %}
+<h1>Stock Page</h1>
+<table border="1">
+{% if stocks|length > 0 %}
+    <tr>
+        <th>Stocks</th><th>Quantity</th><th>Expiration Date</th><th>Price</th><th>Description</th><th>Actions</th>
+    </tr>
+{% else %}
+    <p>No Stocks Added Yet</p>
+{% endif %}
+{% for stock in stocks %}
+    <tr>
+        <td>{{ stock.item }}</td>
+        <td>{{ stock.stock_number }}</td>
+        <td>{{ stock.expiry.date() }}</td>
+        <td>${{ stock.price }}</td>
+        <td>{{ stock.description }}</td>
+        <td><a href="/delete/{{stock.id}}">Delete</a>
+        <br>
+        <a href="/update/{{stock.id}}">Update</a></td>
+    </tr>
+{% endfor %}
+</table>
+<br>
+<form action="/stock" method="POST">
+    <label for="item">Input Stock Name:</label>
+    <input type="text" name="item" id="item" required>
+    <label for="stock_number">Input Stock Quantity:</label>
+    <input type="number" name="stock_number" id="stock_number" min="1" max="100000" required>
+    <label for="expiry">Input Stock Expiry Date:</label>
+    <input type="date" name = "expiry" id = "expiry" required>
+    <label for="price">Input Stock Price:</label>
+    <input type="number" step="0.01" name = "price" id= "price" min="0.01" required>
+    <label for="description">Input Description of Stock:</label>
+    <input type="text" name="description" id="description" required>
+    <input type="submit" value="Submit">
+</form>
+<style>
+    *{
+        text-align: center;
+    }
+    table{
+        margin-left: auto;
+        margin-right: auto;
+        border-collapse: collapse;
+    }
+</style>
+{% endblock %}
+
+
