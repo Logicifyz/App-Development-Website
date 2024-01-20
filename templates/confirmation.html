@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block head %}
+  <title>Order Confirmation</title>
+{% endblock %}
+
+{% block body %}
+
+<div class="confirm_container">
+  <h2>Order Confirmation</h2>
+
+  <p>Thank you for your purchase. Your order details:</p>
+
+  <ul>
+    <li><strong>Name:</strong> {{ order.full_name }}</li>
+    <li><strong>Email:</strong> {{ order.email }}</li>
+    <li><strong>Address:</strong> {{ order.address }}, {{ order.city }}, {{ order.state }}, {{ order.zip_code }}</li>
+    <li><strong>Card Used:</strong> {{ order.card_name }} (ending in {{ order.card_number[-4:] }})</li>
+    <li><strong>Expiration Date:</strong> {{ order.expiry_month }} {{ order.expiry_year }}</li>
+  </ul>
+  
+  <p>Your order has been successfully processed. We appreciate your business!</p>
+    <div class="rating-box">
+    <header>How was your shopping experience?</header>
+        <div class="stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

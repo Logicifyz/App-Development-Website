@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static\css\profile.css">
+
+    <title>User Profile</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            
+            <a class="navbar-logo" href="/index">Marks & Spencer</a>
+            
+                <div class = "redirects">
+                <a href="{{url_for('logout')}}">Logout</a>
+                <a href="{{url_for('profile')}}">profile</a>
+                </div>
+            
+        </div>
+        <div class = "line"></div>
+    </nav>
+
+    <h1>User Profile</h1>
+    {% if user_profile %}
+        <ul>
+            <li><strong>Email:</strong> {{ user_profile.email }}</li>
+            <li><strong>Address:</strong> {% if user_profile.address %} {{ user_profile.address }} {% else %} Update your address information {% endif %}</li>
+            <li><strong>Phone Number:</strong> {% if user_profile.phoneno %} {{ user_profile.phoneno }} {% else %} Update your contact information {% endif %}</li>
+        </ul>
+    {% else %}
+        <p>No profile found for the current user.</p>
+    {% endif %}
+
+    <a href="{{url_for('update_profile')}}">Update Profile</a>
+    <a href="{{url_for('confirm_delete_account')}}">Delete Account</a>
+    <a href="{{url_for('index')}}">Cancel</a>
+</body>
+</html>

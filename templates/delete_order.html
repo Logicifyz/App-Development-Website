@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block head %}
+  <title>Delete Order</title>
+{% endblock %}
+
+{% block body %}
+
+<div class="container">
+  <h2>Delete Order</h2>
+  <p>Are you sure you want to delete the order for {{ order.full_name }}?</p>
+  <form action="{{ url_for('delete_order', order_id=order.id) }}" method="post">
+    <input type="submit" value="Delete" class="btn btn-danger">
+  </form>
+</div>
+
+{% endblock %}

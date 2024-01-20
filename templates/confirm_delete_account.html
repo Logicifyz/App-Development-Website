@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static\css\confirm_delete_account.css">
+    <title>Confirm Account Deletion</title>
+</head>
+<body>
+    <div class = 'container'>
+    <h1>Confirm Account Deletion</h1>
+
+    <p>Are you sure you want to delete your account?</p>
+
+    <form method="POST" action="{{ url_for('confirm_delete_account') }}">
+        {{ csrf_token }}
+        <button type="submit">Delete Account</button>
+    </form>
+
+    <a href="{{ url_for('profile') }}">Cancel</a>
+    </div>
+</body>
+</html>
