@@ -19,6 +19,8 @@ app.config['SECRET_KEY'] = 'hantulinglingerwushan'
 Bcrypt = Bcrypt(app)
 db.init_app(app)  
 
+#====================================================================================================================Start of Michelle===================================================================================================
+#with medric's Todo model
 class Todo(db.Model):
     id = db.Column(db.Integer, primary_key = True)
     item = db.Column(db.String(200), nullable = False)
@@ -90,8 +92,14 @@ def customer_interface():
     return render_template('customer.html', products=products)
 
 app.register_blueprint(cart_bp)
+#====================================================================================================================End of Michelle===================================================================================================
 
 
+
+
+
+
+#====================================================================================================================Start of Medric===================================================================================================
 @app.route('/stock', methods=['POST', 'GET'])
 def Stockpage():
     db.create_all()
@@ -141,8 +149,17 @@ def update(id):
             return "There was an error updating your stock"
     else:
         return render_template('update.html', stock=stock)
+#====================================================================================================================End of Medric===================================================================================================
+    
 
-#start of zy
+
+
+
+
+
+
+
+#====================================================================================================================Start of ZY===================================================================================================
 class CheckoutData(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     full_name = db.Column(db.String(100), nullable=False)
@@ -252,7 +269,13 @@ def delete_order(order_id):
         return redirect(url_for('view_orders'))
 
     return render_template('delete_order.html', order=order)
-#end of zy
+#====================================================================================================================End of ZY===================================================================================================
+
+
+
+
+#====================================================================================================================Start of JOE===================================================================================================
+
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'login'
@@ -395,7 +418,7 @@ def account_deleted():
         return redirect(url_for('account_deleted'))
     return render_template('account_deleted.html')
 
-#end of joe
+#====================================================================================================================End of JOE===================================================================================================
 
 if __name__ == "__main__":
     with app.app_context():
