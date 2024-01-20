@@ -253,7 +253,6 @@ def delete_order(order_id):
 
     return render_template('delete_order.html', order=order)
 #end of zy
-
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'login'
