@@ -1,5 +1,5 @@
 from flask import Flask, render_template, session, request, redirect, flash, url_for
-from flask_sqlalchemy import SQLAlchemy
+#from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin, LoginManager, login_user, login_required, logout_user, current_user
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
@@ -15,7 +15,7 @@ app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///stocks.db'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SECRET_KEY'] = 'hantulinglingerwushan'
-db = SQLAlchemy(app)
+#db = SQLAlchemy(app)
 Bcrypt = Bcrypt(app)
 db.init_app(app)  
 
@@ -397,8 +397,7 @@ def account_deleted():
 
 #end of joe
 
-
-if __name__ == "_main_":
+if __name__ == "__main__":
     with app.app_context():
         db.create_all()
         app.run(host="0.0.0.0", port=8000,debug=True)
