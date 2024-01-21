@@ -32,6 +32,7 @@ body {
 }
 
 .navbar-logo {
+    font-family:"Poppins";
     text-decoration: none;
     color: black;
     font-size: 1.7em;

@@ -31,6 +31,7 @@ body {
 }
 
 .navbar-logo{
+    font-family:"Poppins";
     text-decoration: none;
     color: black;
     font-size: 1.7em;
@@ -42,12 +43,15 @@ body {
     margin-top: 41.2px;
 }
 
-.navbar-logo{
-    float: left;
-}
-
-.redirects{
+.redirects {
+    text-decoration: none;
     float: right;
     margin-top: 10px;
     margin-right: 20px;
+}
+.redirects a{
+    color: black ;
+    margin-left:28px;
+    font-family: 'Poppins';
+    text-decoration: none;
 }
