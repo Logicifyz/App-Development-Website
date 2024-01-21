@@ -1,46 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="static\css\update_profile.css">
+{% extends 'base.html' %}
+{% block head%}
 
-    <title>Update Profile</title>
-</head>
-<body>
-    <nav class="navbar">
-        <div class="container">
-            
-            <a class="navbar-logo" href="/dashboard">Marks & Spencer</a>
-            
-                <div class = "redirects">
-                <a href="{{url_for('logout')}}">Logout</a>
-                <a href="{{url_for('profile')}}">profile</a>
-                </div>
-            
-        </div>
-        <div class = "line"></div>
-    </nav>
+{% endblock %}
 
-    <h1>Update Profile</h1>
+{% block body %}
+
     
-    <form method="POST" action="{{ url_for('update_profile') }}">
+    <div style="margin-left: 518px; margin-right: 518px; margin-top: 100px; box-shadow: 0 5px 10px rgba(0,0,0,.1) ;">
+    <form method="POST" action="{{ url_for('update_profile') }}" class="container1 d-flex flex-column border" style = "height: 300px; width: 500px;">
+        <h1 style = "align-self: center;">Update Profile</h1>
         {{ form.csrf_token }}
         {{ form.hidden_tag() }}
-
-        <label for="address">Address:</label>
+        <div style="display: inline;">
+        <label for="address" style = "width: 100px; text-align: right;">Address:</label>
         {{ form.address }}
+        </div>
         <br>
-
-        <label for="phoneno">Phone Number:</label>
+        <div style="display: inline; ">
+        <label for="phoneno" style = "text-align: right;">Phone Number:</label>
         <input type="text" name="phoneno" id="phoneno" pattern="\d{8}" title="Phone number must be 8 digits long" placeholder="Phone Number" required>
-
+        </div>
         <br>
-
         {{ form.submit }}
+
         <a href="{{url_for('index')}}">Cancel</a>
 
     </form>
-</body>
-</html>
+    </div>
+{% endblock %}

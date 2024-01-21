@@ -451,10 +451,6 @@ def account_deleted():
         return redirect(url_for('account_deleted'))
     return render_template('account_deleted.html')
 
-class ResetPasswordForm(FlaskForm):
-    new_password = PasswordField('New Password')
-    confirm_password = PasswordField('Confirm New Password')
-    submit = SubmitField('Reset Password')
 
 
 

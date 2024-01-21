@@ -15,7 +15,7 @@
         <br>
         <br>
         <div class="nav d-flex flex-row justify-content-between">
-                <a class="navbar-logo" href="/index">Marks & Spencer</a>
+                <a class="navbar-logo" href="/">Marks & Spencer</a>
             
         </div>
         <div class = "line"></div>
@@ -41,7 +41,7 @@
         <div class="signup_link">
         <a href="{{ url_for('signup') }}" class="signup_link">Don't have an account? Sign Up</a>
         </div>
-        Forgot your password? <a href="{{ url_for('forgot_password') }}">Reset it here</a>.
+        <p style="color: red; display: inline;">Forgot your password?</p> <a class = "link" href="{{ url_for('forgot_password') }}">Reset it here</a>.
         {{ form.submit }}
     </form>
 </body>

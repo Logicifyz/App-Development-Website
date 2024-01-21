@@ -225,6 +225,15 @@ footer a{
   justify-content: center;
 }
 
+.container1{
+  flex-direction: row;
+  justify-content: center;
+
+  padding:25px;
+
+  font-family: 'Times New Roman', Times, serif;
+
+}
 .rating-box {
   position: relative;
   background: #fff;
