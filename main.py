@@ -3,11 +3,14 @@ from flask import Flask, render_template, session, request, redirect, flash, url
 from flask_login import UserMixin, LoginManager, login_user, login_required, logout_user, current_user
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
-from wtforms.validators import InputRequired, Length, ValidationError, Optional, Email
+from wtforms.validators import InputRequired, Length, ValidationError, Optional, Email, DataRequired, EqualTo
 from flask_bcrypt import Bcrypt
 from models import db, CartItem
 from cart import cart_bp
 from datetime import datetime
+from flask_mail import Mail, Message
+import secrets
+
 
 
 
@@ -296,6 +299,19 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String(100), nullable = False, unique=True)
     password = db.Column(db.String(100), nullable=False)
     profile = db.relationship('Userprofile', backref='user', lazy=True)
+    reset_token = db.Column(db.String(100), nullable=True)
+
+    def get_reset_token(self):
+        token = secrets.token_urlsafe(32)
+        self.reset_token = token
+        db.session.commit()
+        return token
+
+    @staticmethod
+    def verify_reset_token(token):
+        user = User.query.filter_by(reset_token=token).first()
+        return user
+    
 
 class Userprofile(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -435,6 +451,102 @@ def account_deleted():
         return redirect(url_for('account_deleted'))
     return render_template('account_deleted.html')
 
+class ResetPasswordForm(FlaskForm):
+    new_password = PasswordField('New Password')
+    confirm_password = PasswordField('Confirm New Password')
+    submit = SubmitField('Reset Password')
+
+
+
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587  # Use the appropriate port for your mail server
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USERNAME'] = 'joewongla123@gmail.com'
+app.config['MAIL_PASSWORD'] = 'eeip tzxz ddau yerb'
+app.config['MAIL_DEBUG'] = True
+app.config['MAIL_SUPPRESS_SEND'] = False
+app.config['MAIL_USE_SSL'] = False
+app.config['MAIL_DEFAULT_SENDER'] = 'joewongla123@gmail.com'
+
+
+
+mail = Mail(app)
+
+def generate_reset_token():
+    reset_token = secrets.token_urlsafe(32)
+    print(f"Generated reset token: {reset_token}")
+
+    user = User.query.filter_by(email=User.email).first()
+    user.reset_token = reset_token
+    db.session.commit()
+
+    return reset_token
+
+@app.route('/forgot_password', methods=['GET', 'POST'])
+def forgot_password():
+    if request.method == 'POST':
+        email = request.form.get('email')
+        user = User.query.filter_by(email=email).first()
+
+        if user:
+            reset_token = generate_reset_token()
+            print(f"Reset Token: {reset_token}")  # Add this line to print the token
+            user.reset_token = reset_token
+            db.session.commit()
+
+            send_password_reset_email(user.email, reset_token)
+
+            flash('An email with instructions to reset your password has been sent.', 'info')
+            return redirect(url_for('login'))
+        elif not user:
+            flash('No account found with that email address.', 'error')
+            return redirect(url_for('login'))
+    return render_template('forgot_password.html')
+
+class ResetPasswordForm(FlaskForm):
+    new_password = PasswordField('New Password', validators=[InputRequired(), Length(min=4, max=100)])
+    confirm_password = PasswordField('Confirm New Password', validators=[InputRequired(), EqualTo('new_password', message='Passwords must match')])
+    submit = SubmitField('Reset Password')
+
+
+@app.route('/reset_password/<token>', methods=['GET', 'POST'])
+def reset_password(token):
+    print(f"Entered reset_password with token: {token}")
+    user = User.verify_reset_token(token)
+    form = ResetPasswordForm()
+
+    if user is None:
+        flash('Invalid or expired token.', 'error')
+        print(f"Verified user: {user}")
+        return redirect(url_for('forgot_password'))
+    
+    if form.validate_on_submit():
+            new_password = request.form.get('new_password')
+            hashed_password = Bcrypt.generate_password_hash(new_password).decode('utf-8')
+
+            # Update the user's password and reset the token
+            user.password = hashed_password
+            user.reset_token = None
+            db.session.commit()
+
+            flash('Your password has been updated. You can now log in.', 'success')
+            return redirect(url_for('login'))  # Redirect to the login page instead\
+    else:
+        print("form not validate")
+        return render_template('reset_password.html', form=form)
+
+
+
+
+def send_password_reset_email(email, token):
+    reset_url = url_for('reset_password', token=token, _external=True)
+    msg = Message('Password Reset Request', sender='joewongla123@gmail.com', recipients=[email])
+    msg.body = f'''To reset your password, click the following link:
+    {reset_url}
+
+    If you did not make this request, please ignore this email.
+    '''
+    mail.send(msg)
 #====================================================================================================================End of JOE===================================================================================================
 
 if __name__ == "__main__":
