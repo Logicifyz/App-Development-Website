@@ -3,7 +3,7 @@ from flask import Flask, render_template, session, request, redirect, flash, url
 from flask_login import UserMixin, LoginManager, login_user, login_required, logout_user, current_user
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
-from wtforms.validators import InputRequired, Length, ValidationError, Optional
+from wtforms.validators import InputRequired, Length, ValidationError, Optional, Email
 from flask_bcrypt import Bcrypt
 from models import db, CartItem
 from cart import cart_bp
@@ -300,7 +300,7 @@ class Userprofile(UserMixin, db.Model):
 
 
 class signupForm(FlaskForm):
-    email = StringField('Email', validators=[InputRequired(), Length(min=4, max=100)], render_kw={"placeholder": "Email"})
+    email = StringField('Email', validators=[InputRequired(), Email(), Length(min=4, max=100)], render_kw={"placeholder": "Email"})
     password = PasswordField('Password', validators=[InputRequired(), Length(min=4, max=100)], render_kw={"placeholder": "Password"})
     submit = SubmitField('Sign Up')
 
@@ -345,7 +345,11 @@ def profile():
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     form = signupForm()
-
+    if request.method == 'POST':
+        if not form.validate_on_submit():
+            flash('Invalid email or password', 'error')
+            return redirect(url_for('signup'))
+            
     if form.validate_on_submit():
         user = User.query.filter_by(email=form.email.data).first()
         if not user:
@@ -364,6 +368,7 @@ def signup():
         else:
             flash('Email address already exists', 'error')
             return redirect(url_for('signup'))
+
 
         
 
