@@ -1,28 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="static\css\profile.css">
+{% extends 'base.html' %}
 
+{% block head%}
     <title>User Profile</title>
-</head>
+{% endblock %}
+{% block body %}
 <body>
-    <nav class="navbar">
-        <div class="container">
-            
-            <a class="navbar-logo" href="/index">Marks & Spencer</a>
-            
-                <div class = "redirects">
-                <a href="{{url_for('logout')}}">Logout</a>
-                <a href="{{url_for('profile')}}">profile</a>
-                </div>
-            
-        </div>
-        <div class = "line"></div>
-    </nav>
-
     <h1>User Profile</h1>
     {% if user_profile %}
         <ul>
@@ -39,3 +21,4 @@
     <a href="{{url_for('index')}}">Cancel</a>
 </body>
 </html>
+{% endblock %}
