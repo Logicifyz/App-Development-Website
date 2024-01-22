@@ -1,3 +1,55 @@
 *{
     font-family: "Poppins";
 }
+form input{
+    width: 300px;
+}
+form {
+    text-align: left;
+}
+table {
+    width: fit-content ;
+}
+table.fixed {
+    table-layout:fixed; }
+table.fixed td {
+    padding:20px;
+    overflow: hidden; }
+
+th {
+    padding: 20px;
+}
+.button1 {
+    outline: none;
+    cursor: pointer;
+    border: none;
+    padding: 0.9rem 2rem;
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    position: relative;
+    display: inline-block;
+    letter-spacing: 0.05rem;
+    font-weight: 700;
+    font-size: 17px;
+    border-radius: 500px;
+    overflow: hidden;
+    background: #000000;
+    color: ghostwhite;
+   }
+   .button1:hover{
+    color: black;
+    background:grey;
+   }
+   
+.updatedelete{
+    color: #000;
+}
+.secretwhitebox{
+    width: 150px;
+    height: 100px;
+    top: 0;
+    position: absolute;
+    right: 0;
+    background-color: white;
+}
