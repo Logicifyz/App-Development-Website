@@ -329,3 +329,23 @@ footer a{
   align-self: flex-start;
 
 }
+
+.inputBox{
+  margin-top: 10px;
+}
+form .inputbox label{
+  width: 160px;
+  text-align: right;
+}
+
+.container3{
+  display: flex;
+
+}
+
+.container3 form{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

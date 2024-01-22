@@ -3,14 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="static\css\account_deleted.css">
+    <link rel="stylesheet" href="static\css\account_deleted.css">  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+ 
+
     <title>Document</title>
 </head>
 <body>
+    <nav class=>
+        <br>
+        <br>
+        <div class="nav d-flex flex-row justify-content-between">
+                <a class="navbar-logo" href="/">Marks & Spencer</a>
+            
+        </div>
+        <div class = "line"></div>
+    </nav>
     <div class = 'container'>
     <h1>Your Account Has Been Deleted</h1>
-    <p>We're sorry to see you go. If you ever decide to come back, feel free to create a new account.</p>
-    <a href="{{ url_for('signup') }}">Click here to create a new account</a>
+    <p>We're sorry to see you go. If you ever decide to come back, feel free to create a new account. 😞</p>
+
+    <div><a href="{{ url_for('signup') }}">Click here to create a new account</a></div>
     </div>
 </body>
 </html>
