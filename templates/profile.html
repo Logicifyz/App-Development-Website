@@ -4,10 +4,10 @@
     <title>User Profile</title>
 {% endblock %}
 {% block body %}
-<body>
+    <div class = "container2">
     <h1>User Profile</h1>
     {% if user_profile %}
-        <ul>
+        <ul class = "updateform">
             <li><strong>Email:</strong> {{ user_profile.email }}</li>
             <li><strong>Address:</strong> {% if user_profile.address %} {{ user_profile.address }} {% else %} Update your address information {% endif %}</li>
             <li><strong>Phone Number:</strong> {% if user_profile.phoneno %} {{ user_profile.phoneno }} {% else %} Update your contact information {% endif %}</li>
@@ -19,6 +19,5 @@
     <a href="{{url_for('update_profile')}}">Update Profile</a>
     <a href="{{url_for('confirm_delete_account')}}">Delete Account</a>
     <a href="{{url_for('index')}}">Cancel</a>
-</body>
-</html>
+    </div>
 {% endblock %}

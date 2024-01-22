@@ -13,9 +13,9 @@
 
     <p>Are you sure you want to delete your account?</p>
 
-    <form method="POST" action="{{ url_for('confirm_delete_account') }}">
+    <form method="POST" action="{{ url_for('confirm_delete_account') }}" style = "" >
         {{ csrf_token }}
-        <button type="submit">Delete Account</button>
+        <button class = "button1" type="submit"><span style="color: white;">Delete Account</span></button>
     </form>
 
     <a href="{{ url_for('profile') }}">Cancel</a>

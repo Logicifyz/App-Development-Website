@@ -234,6 +234,23 @@ footer a{
   font-family: 'Times New Roman', Times, serif;
 
 }
+.container2{
+  max-width: 800px;
+  margin: 0 auto;
+  margin-top: 100px;
+  padding: 20px;
+  text-align: center;
+}
+
+.updateform{
+  list-style: none;
+  padding-left: 100px;
+  width: 500px;
+  text-align: left;
+  margin-left: 100px;
+}
+
+
 .rating-box {
   position: relative;
   background: #fff;
@@ -306,3 +323,9 @@ footer a{
   transition-property: width, left;
 }
 
+.backbutton{
+  position: relative;
+  justify-content: start;
+  align-self: flex-start;
+
+}
