@@ -2,26 +2,34 @@
 
 {% block head %}
 <title>Update Page</title>
+<link rel="stylesheet" href="{{  url_for('static',filename='css/update.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com%22%3E/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 {% endblock %}
 
 {% block body %}
 <h1>Update Page</h1>
-<a href="/stock" id="Back">Back</a>
-<form action="/update/{{ stock.id }}" method="POST">
+<div class="securecontainprotect">
+<a href="/stock" class="backbuttonlel">Back</a>
+<div class="secretwhitebox"></div>
+<form action="/update/{{ stock.id }}" method="POST" class="container d-flex flex-column justify-content-start ">
     <label for="item">Input Stock Name:</label>
-    <input type="text" name="item" id="item" value="{{ stock.item }}" required>
+    <input type="text" name="item" id="item" value="{{ stock.item }}" required placeholder="Input Product Name">
     <label for="stock_number">Input Stock Quantity:</label>
-    <input type="number" name="stock_number" id="stock_number" min="1" max="100000" value="{{ stock.stock_number }}" required>
+    <input type="number" name="stock_number" id="stock_number" min="1" max="100000" value="{{ stock.stock_number }}" required placeholder="Input Product Quantity">
     <label for="expiry">Input Stock Expiry Date:</label>
-    <input type="date" name = "expiry" id = "expiry" value="{{ stock.expiry.strftime('%Y-%m-%d') }}" required>
+    <input type="date" name = "expiry" id = "expiry" value="{{ stock.expiry.strftime('%Y-%m-%d') }}" required placeholder="Input Product Expiry">
     <label for="price">Input Stock Price:</label>
-    <input type="number" step="0.01" name= "price" id= "price" min="0.01" value="{{ stock.price }}" required>
+    <input type="number" step="0.01" name= "price" id= "price" min="0.01" value="{{ stock.price }}" required placeholder="Input Product Price">
     <label for="description">Input Description of Stock:</label>
-    <input type="text" name="description" id="description" value="{{ stock.description }}" required>
+    <input type="text" name="description" id="description" value="{{ stock.description }}" required placeholder="Input Product Description">
     <label for="picture">Input Picture:</label>
-    <input type="text" name="picture" id="picture" required>
-    <input type="submit" value="Submit">
+    <input type="url" name="picture" id="picture" required placeholder="Input Image URL">
+    <br>
+    <span><input class="button2" type="submit" value="Submit"></span>
 </form>
+</div>
 <style>
     table{
         margin-left: auto;
