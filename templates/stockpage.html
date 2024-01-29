@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'staffbase.html' %}
 
 {% block head %}
 <title>Stock Page</title>
@@ -10,9 +10,7 @@
 
 {% block body %}
 <h1>Stock Page</h1>
-<a href="/orders" class="button1" style="position: absolute; left: 0; text-decoration: none;">Orders Page</a>
 
-<div class="secretwhitebox"></div>
 
 <table border="1" class="fixed">
 {% if stocks|length > 0 %}
@@ -52,7 +50,10 @@
     <input type="url" name="picture" id="picture" required placeholder="Input Image URL">
     <br>
     <span><input class="button1" type="submit" value="Submit"></span>
+    <a href="/orders" class="button1" style="text-decoration: none; font-family: 'Poppins';margin-top: 15px; width: 300px;">Orders Page</a>
+
 </form>
+
 <style>
     *{
         text-align: center;

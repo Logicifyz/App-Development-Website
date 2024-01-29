@@ -1,15 +1,28 @@
-{% extends 'base.html' %}
+{% extends 'staffbase.html' %}
 
 {% block head %}
-  <title>Edit Order</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<title>Edit Order</title>
+<style>
+  .editcontainer{
+    font-family: 'Poppins';
+    align-self: center;
+    justify-content: center;
+  }
+  .editcontainer form label{
+    width: 140px;
+    text-align: left;
+  }
+</style>
 {% endblock %}
 
 {% block body %}
 
-<div class="container">
-  <h2>Edit Order</h2>
+<div class="editcontainer container">
+
 
   <form action="{{ url_for('edit_order', order_id=order.id) }}" method="post">
+    <h2>Edit Order</h2>
 
     <div class="inputBox">
       <label for="full_name">Full Name:</label>
@@ -67,6 +80,7 @@
         <input type="text" name="expiry_year" value="{{ order.expiry_year }}" required>
       </div>
     </div>
+    <br>
     <input type="submit" value="Save Changes" class="btn btn-primary">
   </form>
 </div>
