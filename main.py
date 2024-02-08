@@ -472,7 +472,7 @@ def generate_reset_token():
     reset_token = secrets.token_urlsafe(32)
     print(f"Generated reset token: {reset_token}")
 
-    user = User.query.filter_by(email=User.email).first()
+    user = User.query.filter_by(email=User.email)
     user.reset_token = reset_token
     db.session.commit()
 
@@ -517,6 +517,7 @@ def reset_password(token):
         return redirect(url_for('forgot_password'))
     
     if form.validate_on_submit():
+            print("form validate")
             new_password = request.form.get('new_password')
             hashed_password = Bcrypt.generate_password_hash(new_password).decode('utf-8')
 
