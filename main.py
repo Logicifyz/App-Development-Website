@@ -12,51 +12,62 @@ from flask_mail import Mail, Message
 import secrets
 
 
-
-
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///stocks.db'
+Bcrypt = Bcrypt(app)
+mail = Mail(app)
+
+# app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///stocks.db' ## no point doing it if ur literally over-writing in the next line cuh
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SECRET_KEY'] = 'hantulinglingerwushan'
-#db = SQLAlchemy(app)
-Bcrypt = Bcrypt(app)
-db.init_app(app)  
+
+
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587  # Use the appropriate port for your mail server
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USERNAME'] = 'joewongla123@gmail.com'
+app.config['MAIL_PASSWORD'] = 'eeip tzxz ddau yerb'
+app.config['MAIL_DEBUG'] = True
+app.config['MAIL_SUPPRESS_SEND'] = False
+app.config['MAIL_USE_SSL'] = False
+app.config['MAIL_DEFAULT_SENDER'] = 'joewongla123@gmail.com'
+
+db.init_app(app)
+
 
 #====================================================================================================================Start of Michelle===================================================================================================
 #with medric's Todo model
 class Todo(db.Model):
     id = db.Column(db.Integer, primary_key = True)
-    item = db.Column(db.String(200), nullable = False)
-    stock_number = db.Column(db.String(200), nullable = False)
-    expiry = db.Column(db.DateTime, nullable = False) 
-    description = db.Column(db.String(200), nullable = False)
-    price = db.Column(db.Integer, nullable = False)
+    item = db.Column(db.String(200), nullable = True)
+    stock_number = db.Column(db.String(200), nullable = True)
+    expiry = db.Column(db.DateTime, nullable = True) 
+    description = db.Column(db.String(200), nullable = True)
+    price = db.Column(db.Integer, nullable = True)
     date_created = db.Column(db.DateTime, default = datetime.utcnow)   
-    picture = db.Column(db.String(200), nullable = False)
+    picture = db.Column(db.String(200), nullable = True)
  
 
     def __repr__(self):
         return f"<Task %r{self.id}>"
 
-with app.app_context():
-    db.drop_all()
-    db.create_all()
+# with app.app_context():
+#     db.create_all()
 
-    products = Todo.query.all()
+#     products = Todo.query.all()
 
-    for product in products:
+#     for product in products:
     
-        product = Todo(
-            item=product.item,
-            description=product.description,
-            price=product.price,
-            stock_number=product.stock_number,
-            picture = product.picture
+#         product = Todo(
+#             item=product.item,
+#             description=product.description,
+#             price=product.price,
+#             stock_number=product.stock_number,
+#             picture = product.picture
 
-        )
-        db.session.add(product)
+#         )
+#         db.session.add(product)
 
-    db.session.commit()
+#     db.session.commit()
 
 
 @app.route('/')
@@ -130,6 +141,7 @@ def Stockpage():
     else:
         stocks = Todo.query.order_by(Todo.date_created).all()
         return render_template('stockpage.html', stocks=stocks)
+
 @app.route('/delete/<int:id>')
 def delete(id):
     stock_delete = Todo.query.get(id)
@@ -451,23 +463,6 @@ def account_deleted():
         return redirect(url_for('account_deleted'))
     return render_template('account_deleted.html')
 
-
-
-
-app.config['MAIL_SERVER'] = 'smtp.gmail.com'
-app.config['MAIL_PORT'] = 587  # Use the appropriate port for your mail server
-app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'joewongla123@gmail.com'
-app.config['MAIL_PASSWORD'] = 'eeip tzxz ddau yerb'
-app.config['MAIL_DEBUG'] = True
-app.config['MAIL_SUPPRESS_SEND'] = False
-app.config['MAIL_USE_SSL'] = False
-app.config['MAIL_DEFAULT_SENDER'] = 'joewongla123@gmail.com'
-
-
-
-mail = Mail(app)
-
 def generate_reset_token():
     reset_token = secrets.token_urlsafe(32)
     print(f"Generated reset token: {reset_token}")
@@ -546,10 +541,9 @@ def send_password_reset_email(email, token):
     mail.send(msg)
 #====================================================================================================================End of JOE===================================================================================================
 
+with app.app_context():
+    db.create_all()
+
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
-        app.run(host="0.0.0.0", port=8000,debug=True)
-
-
-
+    ## Boot pre-processing
+    app.run(host="0.0.0.0", port=8000,debug=True)

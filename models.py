@@ -17,7 +17,3 @@ class CartItem(db.Model):
 
     def __repr__(self):
         return f"CartItem('{self.product.item}', '{self.quantity}')"
-
-
-
-
