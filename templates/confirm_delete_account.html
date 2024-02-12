@@ -12,13 +12,13 @@
     <h1>Confirm Account Deletion</h1>
 
     <p>Are you sure you want to delete your account?</p>
-
-    <form method="POST" action="{{ url_for('confirm_delete_account') }}" style = "" >
+    <div class = "buttons">
+    <form method="POST" action="{{ url_for('confirm_delete_account') }}">
         {{ csrf_token }}
-        <button class = "button1" type="submit"><span style="color: white;">Delete Account</span></button>
+        <button class = "button1" type="submit"><span>Delete Account</span></button>
     </form>
-
-    <a href="{{ url_for('profile') }}">Cancel</a>
+    <a class = "button2" href="{{ url_for('profile') }}">Cancel</a>
+    </div>
     </div>
 </body>
 </html>

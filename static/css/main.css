@@ -342,3 +342,11 @@ form .inputbox label{
   align-items: center;
   justify-content: center;
 }
+
+
+.error{
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+  text-align: center;
+}

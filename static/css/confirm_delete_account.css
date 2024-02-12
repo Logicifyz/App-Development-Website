@@ -1,6 +1,6 @@
 body{
     text-align: center;
-
+    align-items: center;
 }
 
 
@@ -9,64 +9,36 @@ body{
 }
 
 
+.buttons{
+    display: flex;
+    justify-content: center;
+}
 
-.button1 {
-  width: 150px;
-  height: 50px;
-  cursor: pointer;
-  align-items: center;
-  background: red;
-  border: none;
-  border-radius: 5px;
-  box-shadow: 1px 1px 3px rgba(0,0,0,0.15);
-  justify-content: center;
- }
- 
- .button1, button span {
-  transition: 200ms;
- }
- 
- .button1 .text {
-  transform: translateX(35px);
-  color: white;
-  font-weight: bold;
- }
- 
- .button1 .icon {
-  position: absolute;
-  border-left: 1px solid #c41b1b;
-  transform: translateX(110px);
-  height: 40px;
-  width: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
- }
- 
- .button1 svg {
-  width: 15px;
-  fill: #eee;
- }
- 
- .button1:hover {
-  background: #ff3636;
- }
- 
- .button1:hover .text {
-  color: transparent;
- }
- 
- .button1:hover .icon {
-  width: 150px;
-  border-left: none;
-  transform: translateX(0);
- }
- 
- .button1:focus {
-  outline: none;
- }
- 
- .button1:active .icon svg {
-  transform: scale(0.8);
- }
+.button1{
+    align-self: center;
+    padding: 10px 20px;
+    background-color: red; /* Button background color */
+    color: #000000; /* Button text color */
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+}
 
+.button1:hover{
+    background-color:#d80000;
+}
+
+.button2{
+    align-self: center;
+    padding: 10px 20px;
+    background-color: #10f6bc; /* Button background color */
+    color: #000000; /* Button text color */
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+    margin-left: 30px;
+}
