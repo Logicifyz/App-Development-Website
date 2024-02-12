@@ -24,9 +24,10 @@
     {% endif %}
     <br>
 
-    <a style="padding-left: 29px;" href="{{url_for('update_profile')}}">Update Profile</a>
-    <a href="{{url_for('confirm_delete_account')}}">Delete Account</a>
-    <a href="{{url_for('index')}}">Cancel</a>
+    <a class = "profile_buttons" style="padding-left: 29px;" href="{{url_for('update_profile')}}">Update Profile</a>
+    <a class = "profile_buttons" href="{{url_for('index')}}">Return</a>
+    <a class = "delete_account_button" href="{{url_for('confirm_delete_account')}}">Delete Account</a>
+  
     </div> 
   </div>
 {% endblock %}

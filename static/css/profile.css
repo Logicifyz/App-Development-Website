@@ -51,3 +51,39 @@ body {
     margin-right: 20px;
 
 }
+
+.profile_buttons{
+    margin-top: 30px;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #10f6bc; /* Button background color */
+    color: #000000; /* Button text color */
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+    margin-left: 30px;
+}
+
+.profile_buttons:hover{
+    background-color: #1ac189;
+}
+
+.delete_account_button{
+    margin-top: 30px;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: red; /* Button background color */
+    color: #000000; /* Button text color */
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+    margin-left: 30px;
+}
+
+.delete_account_button:hover{
+    background-color:#d80000;
+}
