@@ -4,21 +4,18 @@
 h1{
     text-align: center;
 }
-.securecontainprotect{
-    width: 100%;
-
-
-}
-
-
-
-
-
 form input{
-    width: 300px;
+    font-family: "Poppins";
+    width: 791.5px;
 }
 form {
     text-align: left;
+}
+form label{
+    width: 791.5px;
+    text-align: left;
+    font-weight: bolder;
+    padding: 4px;
 }
 table {
     width: fit-content ;
@@ -29,8 +26,8 @@ table {
     border: none;
     padding: 0.9rem 2rem;
     margin: 0;
-    font-family: inherit;
-    font-size: inherit;
+    font-family: "Poppins" ;
+    font-size: 17px;
     position: relative;
     display: inline-block;
     letter-spacing: 0.05rem;
@@ -40,43 +37,11 @@ table {
     overflow: hidden;
     background: #000000;
     color: ghostwhite;
+    transition: background-color 0.3s, color 0.3s;
+    width:300px;
+    text-align: center;
    }
    .button2:hover{
     color: black;
-    background:grey;
-   }
-
-   .backbuttonlel{
-    outline: none;
-    cursor: pointer;
-    border: none;
-    padding: .4rem 1.4em;
-    margin: 0;
-    font-family: inherit;
-    font-size: inherit;
-    position: relative;
-    display: inline-block;
-    letter-spacing: 0.05rem;
-    font-weight: 400;
-    font-size: 17px;
-    border-radius: 20000px;
-    text-decoration: none;
-
-    background: #000000;
-    color: ghostwhite;
-    margin-left: 20px;
-   }
-
-   .backbuttonlel:hover{
-    color: black;
-    background:grey;
-   }
-
-   .secretwhitebox{
-    width: 150px;
-    height: 100px;
-    top: 0;
-    position: absolute;
-    right: 0;
-    background-color: white;
+    background: grey;
 }

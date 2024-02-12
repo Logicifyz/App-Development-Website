@@ -1,11 +1,22 @@
 *{
     font-family: "Poppins";
 }
-form input{
-    width: 300px;
+.item, .stock_number, .expiry, .description, .price, .picture{
+    width: 791.5px;
+    text-align: left;
 }
+
 form {
     text-align: left;
+}
+form input{
+    font-family: 'Poppins';
+}
+form label{
+    width: 791.5px;
+    text-align: left;
+    font-weight: bolder;
+    padding: 4px;
 }
 table {
     width: fit-content ;
@@ -36,20 +47,27 @@ th {
     overflow: hidden;
     background: #000000;
     color: ghostwhite;
-   }
-   .button1:hover{
+    transition: background-color 0.3s, color 0.3s;
+    width:300px;
+}
+.button1:hover {
     color: black;
-    background:grey;
-   }
+    background: grey;
+}
    
 .updatedelete{
     color: #000;
 }
-.secretwhitebox{
-    width: 150px;
-    height: 100px;
-    top: 0;
-    position: absolute;
-    right: 0;
-    background-color: white;
-}
+table tr:nth-child(odd) {
+    background-color: #fff; /* White for odd rows */
+  }
+  
+  table tr:nth-child(even) {
+    background-color: #f2f2f2; /* Light grey for even rows */
+  }
+  
+  /* Style the table header to stand out */
+  table th {
+    background-color: #333; /* Darker color for header */
+    color: #fff;
+  }

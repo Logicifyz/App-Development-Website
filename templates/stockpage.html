@@ -28,31 +28,39 @@
         <td >${{ stock.price }}</td>
         <td >{{ stock.description }}</td>
         <td >{{stock.picture}}</td>
-        <td ><a href="/delete/{{stock.id}}" class = 'updatedelete'>Delete</a>
+        <td ><a style="color: red;" href="/delete/{{stock.id}}" class = 'updatedelete'>Delete</a>
         <br>
-        <a href="/update/{{stock.id}}" class = 'updatedelete'>Update</a></td>
+        <a style="color: rgb(62, 139, 255);" href="/update/{{stock.id}}" class = 'updatedelete'>Update</a></td>
     </tr>
 {% endfor %}
 </table>
 <br>
 <form action="/stock" method="POST" class="container d-flex flex-column justify-content-start  ">
     <label for="item">Input Stock Name:</label>
-    <input type="text" name="item" id="item" required placeholder="Input Product Name">
+    <input type="text" name="item" id="item" required placeholder="Input Product Name" class="item">
     <label for="stock_number">Input Stock Quantity:</label>
-    <input type="number" name="stock_number" id="stock_number" min="1" max="100000" required placeholder="Input Product Quantity">
+    <input type="number" name="stock_number" id="stock_number" min="1" max="100000" required placeholder="Input Product Quantity" class="stock_number">
     <label for="expiry">Input Stock Expiry Date:</label>
-    <input type="date" name = "expiry" id = "expiry" required placeholder="Input Product Expiry">
+    <input type="date" name = "expiry" id = "expiry" required placeholder="Input Product Expiry" class="expiry">
     <label for="price">Input Stock Price:</label>
-    <input type="number" step="0.01" name = "price" id= "price" min="0.01" required placeholder="Input Price">
+    <input type="number" step="0.01" name = "price" id= "price" min="0.01" required placeholder="Input Price" class="price">
     <label for="description">Input Description of Stock:</label>
-    <input type="text" name="description" id="description" required placeholder="Input Product Description">
+    <input type="text" name="description" id="description" required placeholder="Input Product Description" class="description">
     <label for="picture">Input Picture:</label>
-    <input type="url" name="picture" id="picture" required placeholder="Input Image URL">
+    <input type="url" name="picture" id="picture" required placeholder="Input Image URL" class="picture">
     <br>
-    <span><input class="button1" type="submit" value="Submit"></span>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}" style="color: red;">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+    <span><input class="button1" type="submit" value="Submit" class="submit"></span>
     <a href="/orders" class="button1" style="text-decoration: none; font-family: 'Poppins';margin-top: 15px; width: 300px;">Orders Page</a>
 
 </form>
+
 
 <style>
     *{

@@ -10,9 +10,6 @@
 
 {% block body %}
 <h1>Update Page</h1>
-<div class="securecontainprotect">
-<a href="/stock" class="backbuttonlel">Back</a>
-<div class="secretwhitebox"></div>
 <form action="/update/{{ stock.id }}" method="POST" class="container d-flex flex-column justify-content-start ">
     <label for="item">Input Stock Name:</label>
     <input type="text" name="item" id="item" value="{{ stock.item }}" required placeholder="Input Product Name">
@@ -28,6 +25,8 @@
     <input type="url" name="picture" id="picture" required placeholder="Input Image URL">
     <br>
     <span><input class="button2" type="submit" value="Submit"></span>
+    <br>
+    <a href="/stock" class="button2" style="text-decoration: none;">Back</a>
 </form>
 </div>
 <style>

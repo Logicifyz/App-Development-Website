@@ -125,6 +125,13 @@ app.register_blueprint(cart_bp)
 @login_required
 def Stockpage():
     db.create_all()
+    
+    # Clean up expired stocks
+    expired_stocks = Todo.query.filter(Todo.expiry < datetime.today().date()).all()
+    for stock in expired_stocks:
+        db.session.delete(stock)
+    db.session.commit()
+    
     if request.method == "POST":
         content1 = request.form['item']
         content2 = request.form['stock_number']
@@ -134,7 +141,11 @@ def Stockpage():
         content6 = request.form['picture']
 
         expiry_date = datetime.strptime(content3, "%Y-%m-%d").date()
-        new_task = Todo(item=content1, stock_number=content2, expiry=expiry_date, price=content4, description=content5, picture = content6)
+        if expiry_date < datetime.today().date():
+            flash('The stock is expired. Please enter a valid expiry date.', 'error')
+            return redirect('/stock')
+
+        new_task = Todo(item=content1, stock_number=content2, expiry=expiry_date, price=content4, description=content5, picture=content6)
 
         try:
             db.session.add(new_task)
@@ -145,7 +156,6 @@ def Stockpage():
     else:
         stocks = Todo.query.order_by(Todo.date_created).all()
         return render_template('stockpage.html', stocks=stocks)
-
 @app.route('/delete/<int:id>')
 def delete(id):
     stock_delete = Todo.query.get(id)
