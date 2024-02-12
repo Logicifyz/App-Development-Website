@@ -172,7 +172,7 @@ body {
   margin-top: 65px;
   display: inline-block;
   padding: 10px 20px;
-  background-color: #10f6bc; /* Button background color */
+  background-color: #61bd90; /* Button background color */
   color: #000000; /* Button text color */
   text-decoration: none;
   border-radius: 5px;
@@ -184,5 +184,28 @@ body {
 }
 
 .checkout-button:hover {
-  background-color: #1ac189; /* Darker color on hover */
+  background-color: #488d6c; /* Darker color on hover */
+}
+
+.flash-messages {
+  list-style-type: none; /* Remove bullet points */
+  margin: 0;
+  padding: 0;
+  position: fixed; /* Position the messages fixed at the top */
+  top: 0; /* Align to the top of the viewport */
+  width: 1345px; /* Make it span the full width */
+  list-style-type: none; /* Remove bullet points */
+  margin: 0;
+  padding: 8px; /* Add padding for better visibility */
+  background-color: #ffcccc; /* Set background color to light red */
+  text-align: center; /* Center the messages */
+  z-index: 9999; /* Ensure it appears above other elements */
+}
+
+.flash-messages li {
+  color: red; /* Set text color to red */
+}
+
+.flash-messages li:first-child {
+  margin-top: 20px; /* Add some top margin to the first message */
 }
