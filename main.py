@@ -83,6 +83,7 @@ def index():
     return render_template('index.html')
 
 @app.route('/customer', methods=['GET', 'POST'])
+@login_required
 def customer_interface():
     if 'cart_session_id' not in session:
         session['cart_session_id'] = datetime.now().strftime('%Y%m%d%H%M%S%f')
@@ -121,6 +122,7 @@ app.register_blueprint(cart_bp)
 
 #====================================================================================================================Start of Medric===================================================================================================
 @app.route('/stock', methods=['POST', 'GET'])
+@login_required
 def Stockpage():
     db.create_all()
     if request.method == "POST":
@@ -199,6 +201,7 @@ class CheckoutData(db.Model):
     cvv = db.Column(db.String(4), nullable=False)
 
 @app.route('/checkout', methods = ['GET','POST'])
+@login_required
 def checkout():
     return render_template("checkout.html")
 

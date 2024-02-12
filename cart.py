@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, session, redirect, url_for, request, flash
 from models import db, CartItem
 
+
 cart_bp = Blueprint('cart', __name__)
 
 @cart_bp.route('/cart')
@@ -9,7 +10,7 @@ def view_cart():
     cart_subtotal = 0.0  
     subtotal_delivery_fee = 0.0  
     final_total = 0.0  
-    
+
     for item in cart_items:
         item.subtotal = round(item.quantity * item.product.price, 2)
         cart_subtotal += item.subtotal
@@ -26,6 +27,7 @@ def view_cart():
  
 
 @cart_bp.route('/delete_cart_item/<int:cart_item_id>', methods=['POST'])
+
 def delete_cart_item(cart_item_id):
     cart_item = CartItem.query.get(cart_item_id)
 
