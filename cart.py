@@ -6,7 +6,15 @@ cart_bp = Blueprint('cart', __name__)
 @cart_bp.route('/cart')
 def view_cart():
     cart_items = CartItem.query.filter_by(session_id=session.get('cart_session_id')).all()
-    return render_template('cart.html', cart_items=cart_items)
+    cart_subtotal = 0 
+    subtotal_delivery_fee = 0 
+
+    for item in cart_items:
+        item.subtotal = item.quantity * item.product.price 
+        cart_subtotal += item.subtotal 
+        subtotal_delivery_fee = round(cart_subtotal * 0.4, 2)
+        final_total = cart_subtotal + subtotal_delivery_fee
+    return render_template('cart.html', cart_items=cart_items, cart_subtotal=cart_subtotal, subtotal_delivery_fee=subtotal_delivery_fee, final_total= final_total)
  
 
 @cart_bp.route('/delete_cart_item/<int:cart_item_id>', methods=['POST'])

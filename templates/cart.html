@@ -2,12 +2,20 @@
 {% block head %}{% endblock %}
 {% block body %}
     <h1>Shopping Cart</h1>
-
+    {% set product_prices = [] %}
+    {% set item_quantities = [] %}
+    {% set totsl_subtotal = 0 %}
     {% for item in cart_items %}
         <div>
             <h3>{{ item.product.item }}</h3>
+            <img src="{{ item.product.picture }}">
             <p>Quantity: {{ item.quantity }}</p>
-            <p>Price: ${{ item.product.price }}</p>
+            <p>Price Per item: ${{ item.product.price }}</p>
+            {% set total_item_price = item.product.price * item.quantity %}
+            <p>Total Price: ${{ total_item_price }}</p>
+
+            {% set product_prices= product_prices + [item.product.price] %}
+            {% set item_quantities = item_quantities + [item.quantity] %}
             <p>
                 <form method="post" action="{{ url_for('cart.delete_cart_item', cart_item_id=item.id) }}">
                     <button type="submit">Delete</button>
@@ -23,6 +31,14 @@
         </div>
     {% endfor %}
 
+    {% set num_items = product_prices|length %}
+    {% if num_items == item_quantities|length %}
+        {% for i in range(num_items) %}
+            {% set total_subtotal = total_subtotal + (product_prices[i] * item_quantities[i]) %}
+        {% endfor %}
+    {% else %}
+    {% endif %}
+
     {% with messages = get_flashed_messages() %}
         {% if messages %}
             <ul class="flash-messages">
@@ -32,7 +48,11 @@
             </ul>
         {% endif %}
     {% endwith %}
-
+    
+    <p>Subtotal: ${{ cart_subtotal }}</p>
+    <p>Delivery: ${{ subtotal_delivery_fee }}</p>
+    <h2>Total: ${{ final_total }} </h2>
+    <a href="/checkout">Checkout</a>
 </body>
 </html>
 {% endblock %}
