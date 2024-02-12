@@ -48,18 +48,20 @@ body {
 
 /* Style for product container */
 .product-container {
-    width: 20%; /* Each product takes up 20% width */
-    float: left; /* Float to create a grid-like layout */
-    margin-right: 2%; /* Add some space between products */
-    margin-bottom: 20px; /* Add space at the bottom */
-    border: black 1px solid; /* Add a border */
+  width: 20%; /* Each product takes up 20% width */
+  float: left; /* Float to create a grid-like layout */
+  margin-right: 2%; /* Add some space between products */
+  margin-left: 3%;
+  margin-bottom: 50px; /* Add space at the bottom */
+  position: relative; /* Position relative for absolute positioning */
+  overflow: hidden; /* Hide any overflowing content */
 }
 
 /* Style for product image */
 .product img {
-    width: 250px;
-    height: 250px; /* Make the image fill its container */
-    display: block; /* Remove any extra space */
+  width: 100%; /* Make the image fill its container */
+  display: block; /* Remove any extra space */
+  height: 300px; /* Auto adjust height to maintain aspect ratio */
 }
 
 /* Style for product details */
@@ -76,10 +78,46 @@ body {
 }
 
 .add-to-cart button{
-    background-color: #007bff; /* Blue background */
-    color: white; /* White text color */
+
+    color: rgb(0, 0, 0); /* White text color */
     border: none; /* Remove the border */
     padding: 10px 20px; /* Add some padding */
     cursor: pointer; /* Add a pointer cursor on hover */
     margin-top: 30px;
+}
+
+footer{
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  font-size: 1em;
+  font-family: 'Times New Roman', Times, serif;
+  text-align: center;
+}
+footer a{
+  color: black;
+  text-decoration: none;
+}
+
+.customer_title {
+  text-align: center;
+}
+
+.addtocart{
+  margin-top: 65px;
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #10f6bc; /* Button background color */
+  color: #000000; /* Button text color */
+  text-decoration: none;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+  margin-left: 30px;
+}
+
+.addtocart:hover{
+  background-color: #1ac189; /* Darker color on hover */
 }

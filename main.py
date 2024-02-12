@@ -14,7 +14,6 @@ import secrets
 
 app = Flask(__name__)
 Bcrypt = Bcrypt(app)
-mail = Mail(app)
 
 # app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///stocks.db' ## no point doing it if ur literally over-writing in the next line cuh
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
@@ -31,6 +30,9 @@ app.config['MAIL_SUPPRESS_SEND'] = False
 app.config['MAIL_USE_SSL'] = False
 app.config['MAIL_DEFAULT_SENDER'] = 'joewongla123@gmail.com'
 
+
+
+mail = Mail(app)
 db.init_app(app)
 
 

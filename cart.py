@@ -8,6 +8,7 @@ def view_cart():
     cart_items = CartItem.query.filter_by(session_id=session.get('cart_session_id')).all()
     cart_subtotal = 0 
     subtotal_delivery_fee = 0 
+    final_total = 0 
 
     for item in cart_items:
         item.subtotal = item.quantity * item.product.price 

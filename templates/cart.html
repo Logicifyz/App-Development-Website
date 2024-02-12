@@ -1,43 +1,73 @@
-{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="preconnect" href="https://fonts.googleapis.com%22%3E/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{  url_for('static',filename='css/cart.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-...your-integrity-code-here..." crossorigin="anonymous" /><!--cart logo-->
+</head>
+<body>
+  <nav class=>
+    <br>
+    <br>
+    <div class="nav d-flex flex-row justify-content-between">
+            <a class="navbar-logo" href="/index">Marks & Spencer</a>
+            <div class = "redirects">
+                <a href="{{url_for('logout')}}">Logout</a>
+                <a href="{{url_for('profile')}}">Profile</a>
+                <a href="/checkout">Checkout</a>
+                <a class="navbar-cart" href="{{ url_for('cart.view_cart') }}"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+        
+    </div>
+    <div class = "line"></div>
+</nav>
 {% block head %}{% endblock %}
-{% block body %}
-    <h1>Shopping Cart</h1>
-    {% set product_prices = [] %}
-    {% set item_quantities = [] %}
-    {% set totsl_subtotal = 0 %}
-    {% for item in cart_items %}
-        <div>
-            <h3>{{ item.product.item }}</h3>
-            <img src="{{ item.product.picture }}">
-            <p>Quantity: {{ item.quantity }}</p>
-            <p>Price Per item: ${{ item.product.price }}</p>
-            {% set total_item_price = item.product.price * item.quantity %}
-            <p>Total Price: ${{ total_item_price }}</p>
 
-            {% set product_prices= product_prices + [item.product.price] %}
-            {% set item_quantities = item_quantities + [item.quantity] %}
-            <p>
-                <form method="post" action="{{ url_for('cart.delete_cart_item', cart_item_id=item.id) }}">
-                    <button type="submit">Delete</button>
-                </form>
-            </p>
-            <p>
+{% block body %}
+<div class = "whole_space">
+
+    <div class="cart_container">
+        <h1 class="cart_title">Your Cart</h1>
+        <hr class="cart_line">
+        {% set total_subtotal = 0 %}
+        {% for item in cart_items %}
+            <div class = cart_holder>
+            <div class="cart_item">
+                <img src="{{ item.product.picture }}">
+                <div class = "cart_info">
+                <div class = "cart_info1">
+                <p>{{ item.product.item }}</p>
+                <p>Price Per item: ${{ item.product.price }}</p>
+                </div>
+                {% set total_item_price = item.product.price * item.quantity %}
+                <div class = "update_quantity">
                 <form method="post" action="{{ url_for('cart.update_quantity', cart_item_id=item.id) }}">
                     <input type="number" name="new_quantity" value="{{ item.quantity }}" min="1">
                     <button type="submit">Update Quantity</button>
                 </form>
-            </p>
-            <hr>
+                </div>
+                <div class="cart_info2">
+                <p>Total Price: ${{ total_item_price }}</p>
+                <form method="post" action="{{ url_for('cart.delete_cart_item', cart_item_id=item.id) }}">
+                    <button type="submit">Remove</button>
+                </form>
+                </div>
+                
+                </div>
+                
+            </div>
+            <hr class="cart_line">
         </div>
-    {% endfor %}
-
-    {% set num_items = product_prices|length %}
-    {% if num_items == item_quantities|length %}
-        {% for i in range(num_items) %}
-            {% set total_subtotal = total_subtotal + (product_prices[i] * item_quantities[i]) %}
+            
+            {% set total_subtotal = total_subtotal + total_item_price %}
         {% endfor %}
-    {% else %}
-    {% endif %}
+    </div>
 
     {% with messages = get_flashed_messages() %}
         {% if messages %}
@@ -48,11 +78,21 @@
             </ul>
         {% endif %}
     {% endwith %}
-    
+
+    <div class = "checkout_container">
+    <h1 class="summary_title">Summary</h1>
+    <hr class="cart_line">
+    <div class="summaryinfo1">
     <p>Subtotal: ${{ cart_subtotal }}</p>
     <p>Delivery: ${{ subtotal_delivery_fee }}</p>
-    <h2>Total: ${{ final_total }} </h2>
-    <a href="/checkout">Checkout</a>
+    </div>
+    <hr class="cart_line">
+
+    <h2 class = "Total">Total: ${{ final_total }} </h2>
+    <a class="checkout-button" href="/checkout">Checkout</a>
+    </div>
+    </div>
+
 </body>
 </html>
 {% endblock %}
