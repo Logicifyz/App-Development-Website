@@ -1,0 +1,85 @@
+
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f4f4f4;
+  }
+  
+  .navbar-logo{
+    text-decoration: none;
+    color: black;
+    font-size: 1.7em;
+    font-weight: 500;
+    font-family: 'Poppins';
+    padding-left: 1.5em;
+  }
+  
+  .redirects {
+    text-decoration: none;
+    float: right;
+    margin-top: 10px;
+    margin-right: 20px;
+  }
+  .redirects a{
+    color: black ;
+    margin-left:28px;
+    font-family: 'Poppins';
+    text-decoration: none;
+  }
+  
+  .navigation{
+    background-color: #ffffff;
+    height: 5.5em;
+    margin-top: 40px;
+  
+  }
+  
+  
+  .line{
+    border-bottom: 1px solid #e6e6e6;
+    margin-top: 30px;
+  }
+
+  body, h1, h3, p, form {
+    margin: 0;
+    padding: 0;
+}
+
+/* Style for product container */
+.product-container {
+    width: 20%; /* Each product takes up 20% width */
+    float: left; /* Float to create a grid-like layout */
+    margin-right: 2%; /* Add some space between products */
+    margin-bottom: 20px; /* Add space at the bottom */
+    border: black 1px solid; /* Add a border */
+}
+
+/* Style for product image */
+.product img {
+    width: 250px;
+    height: 250px; /* Make the image fill its container */
+    display: block; /* Remove any extra space */
+}
+
+/* Style for product details */
+.product-details {
+    background-color: #f8f9fa; /* Light gray background */
+    padding: 10px; /* Add padding */
+}
+
+/* Style for add to cart form */
+.add-to-cart {
+    text-align: center; /* Center align the form elements */
+    margin-top: 30px; /* Add some space at the top */
+    margin-bottom: 30px;
+}
+
+.add-to-cart button{
+    background-color: #007bff; /* Blue background */
+    color: white; /* White text color */
+    border: none; /* Remove the border */
+    padding: 10px 20px; /* Add some padding */
+    cursor: pointer; /* Add a pointer cursor on hover */
+    margin-top: 30px;
+}
