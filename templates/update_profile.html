@@ -1,30 +1,36 @@
 {% extends 'base.html' %}
 {% block head%}
+    <title>User Profile</title>
+<link rel="stylesheet" href="static\css\update_profile.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
 {% endblock %}
 
 {% block body %}
 
 
-    <div style="margin-left: 518px; margin-right: 518px; margin-top: 100px; box-shadow: 0 5px 10px rgba(0,0,0,.1) ;">
-    <form method="POST" action="{{ url_for('update_profile') }}" class="container1 d-flex flex-column border" style = "height: 300px; width: 500px;">
-        <h1 style = "align-self: center;">Update Profile</h1>
+    <div class = "container1">
+    <form method="POST" action="{{ url_for('update_profile') }}">
+        <h1>Update Profile</h1>
         {{ form.csrf_token }}
         {{ form.hidden_tag() }}
-        <div style="display: inline;">
-        <label for="address" style = "width: 100px; text-align: right;">Address:</label>
-        {{ form.address }}
+        <div>
+        <label for="address">Address:</label>
+        <input type="text" name="address" id="address" placeholder="Enter Postal Code" required>
         </div>
-        <br>
-        <div style="display: inline; ">
-        <label for="phoneno" style = "text-align: right;">Phone Number:</label>
+        <div>
+        <label for="phoneno">Phone Number:</label>
         <input type="text" name="phoneno" id="phoneno" pattern="\d{8}" title="Phone number must be 8 digits long" placeholder="Phone Number" required>
         </div>
-        <br>
+        <div class = "buttons">
+        <div class = "submit_button">
         {{ form.submit }}
 
-        <a href="{{url_for('index')}}">Cancel</a>
-
+        </div>
+        <a class = "cancel_button" href="{{url_for('index')}}">Cancel</a>
+        </div>
     </form>
     </div>
+
 {% endblock %}
