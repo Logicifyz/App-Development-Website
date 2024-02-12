@@ -6,6 +6,8 @@ body, h1, h2, p {
 
 body {
     background-color: #f4f4f4;
+    font-family: "Poppins";
+
 }
 .biggercontainer{
     justify-content: center;
