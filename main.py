@@ -52,26 +52,6 @@ class Todo(db.Model):
     def __repr__(self):
         return f"<Task %r{self.id}>"
 
-# with app.app_context():
-#     db.create_all()
-
-#     products = Todo.query.all()
-
-#     for product in products:
-    
-#         product = Todo(
-#             item=product.item,
-#             description=product.description,
-#             price=product.price,
-#             stock_number=product.stock_number,
-#             picture = product.picture
-
-#         )
-#         db.session.add(product)
-
-#     db.session.commit()
-
-
 @app.route('/')
 def home():
     return render_template('home.html')
@@ -269,8 +249,28 @@ def process_checkout():
             expiry_year=expiry_year,
             cvv=cvv
         )
-
-        # Add the instance to the database and commit
+        session_id = session.get('cart_session_id')
+        cart_items = CartItem.query.filter_by(session_id=session_id).all()
+        for cart_item in cart_items:
+            product = Todo.query.get(cart_item.product_id)
+            if product:
+                try:
+                    current_quantity = int(product.stock_number)
+                    new_quantity = max(current_quantity - cart_item.quantity, 0)
+                    product.stock_number = str(new_quantity)
+                except ValueError:
+                    flash(f'Error updating stock for product ID {product.id}. Invalid stock number.', 'error')
+        try:
+            db.session.commit()
+            for cart_item in cart_items:
+                db.session.delete(cart_item)
+            db.session.commit()
+            flash('Checkout successful! Inventory updated.', 'success')
+            return redirect(url_for('confirmation'))
+        except Exception as e:
+            db.session.rollback()
+            flash('An error occurred during checkout. Please try again.', 'error')
+            print(f"Checkout error: {e}")        
         db.session.add(checkout_data)
         db.session.commit()
 
@@ -288,6 +288,17 @@ def confirmation(order_id):
 def view_orders():
     # Query all orders from the database
     orders = CheckoutData.query.all()
+    session_id = session.get('cart_session_id')
+    cart_items = CartItem.query.filter_by(session_id=session_id).all()
+    for cart_item in cart_items:
+        product = Todo.query.get(cart_item.product_id)
+        if product:
+            try:
+                current_quantity = int(product.stock_number)
+                new_quantity = max(current_quantity - cart_item.quantity, 0)
+                product.stock_number = str(new_quantity)
+            except ValueError:
+                flash(f'Error updating stock for product ID {product.id}. Invalid stock number.', 'error')    
     return render_template('orders.html', orders=orders)
 
 @app.route('/edit_order/<int:order_id>', methods=['GET', 'POST'])
@@ -306,6 +317,7 @@ def edit_order(order_id):
         order.card_number = request.form['card_number']
         order.expiry_month = request.form['expiry_month']
         order.expiry_year = request.form['expiry_year']
+
 
         # Check if 'cvv' is present in the form
         if 'cvv' in request.form:

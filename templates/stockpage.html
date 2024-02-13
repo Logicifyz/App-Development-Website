@@ -27,7 +27,7 @@
         <td >{{ stock.expiry.date() }}</td>
         <td >${{ stock.price }}</td>
         <td >{{ stock.description }}</td>
-        <td >{{stock.picture}}</td>
+        <td ><img src="{{ stock.picture }}" style="max-width: 100px; max-height: 100px;"></td>
         <td ><a style="color: red;" href="/delete/{{stock.id}}" class = 'updatedelete'>Delete</a>
         <br>
         <a style="color: rgb(62, 139, 255);" href="/update/{{stock.id}}" class = 'updatedelete'>Update</a></td>

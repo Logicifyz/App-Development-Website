@@ -19,13 +19,15 @@ form label{
     padding: 4px;
 }
 table {
+    height: 200px;
     width: fit-content ;
 }
 table.fixed {
     table-layout:fixed; }
 table.fixed td {
     padding:20px;
-    overflow: hidden; }
+    overflow:hidden; 
+}
 
 th {
     padding: 20px;
@@ -66,7 +68,6 @@ table tr:nth-child(odd) {
     background-color: #f2f2f2; /* Light grey for even rows */
   }
   
-  /* Style the table header to stand out */
   table th {
     background-color: #333; /* Darker color for header */
     color: #fff;

@@ -16,7 +16,7 @@ def view_cart():
         cart_subtotal += item.subtotal
     
     cart_subtotal = round(cart_subtotal, 2)
-    subtotal_delivery_fee = round(cart_subtotal * 0.4, 2)
+    subtotal_delivery_fee = round(cart_subtotal * 0.05, 2)
     final_total = round(cart_subtotal + subtotal_delivery_fee, 2)
 
     cart_subtotal_str = "{:.2f}".format(cart_subtotal)

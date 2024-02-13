@@ -17,9 +17,6 @@ form label{
     font-weight: bolder;
     padding: 4px;
 }
-table {
-    width: fit-content ;
-}
 .button2 {
     outline: none;
     cursor: pointer;
