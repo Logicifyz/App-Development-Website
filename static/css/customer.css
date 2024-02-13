@@ -132,7 +132,7 @@ footer a{
   top: 0; /* Align to the top of the viewport */
   width: 1345px; /* Make it span the full width */
   list-style-type: none; /* Remove bullet points */
-  margin-left: 100px;
+  margin-left: 290px;
   padding: 8px; /* Add padding for better visibility */
   background-color: #ffcccc; /* Set background color to light red */
   text-align: center; /* Center the messages */

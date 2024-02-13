@@ -150,6 +150,7 @@ def Stockpage():
         try:
             db.session.add(new_task)
             db.session.commit()
+            flash('New stock added successfully.', 'success')
             return redirect('/stock')
         except:
             return "There was an issue adding your stock"
@@ -160,12 +161,22 @@ def Stockpage():
 def delete(id):
     stock_delete = Todo.query.get(id)
 
-    try:
-        db.session.delete(stock_delete)
-        db.session.commit()
-        return redirect('/stock')
-    except:
-        return "There was a problem deleting your stock"
+    if stock_delete:
+        cart_items = CartItem.query.filter_by(product_id=id).all()
+
+        for item in cart_items:
+            db.session.delete(item)
+
+        try:
+            db.session.delete(stock_delete)
+            db.session.commit()
+            flash('Stock Deleted successfully.', 'success')
+            return redirect('/stock')
+        except:
+            db.session.rollback()
+            return "There was a problem deleting your stock"
+    else:
+        return "Stock item not found"
 @app.route('/update/<int:id>', methods=['GET', 'POST'])
 def update(id):
     stock = Todo.query.get(id)
@@ -210,10 +221,23 @@ class CheckoutData(db.Model):
     expiry_year = db.Column(db.Integer, nullable=False)
     cvv = db.Column(db.String(4), nullable=False)
 
-@app.route('/checkout', methods = ['GET','POST'])
+@app.route('/checkout')
 @login_required
 def checkout():
-    return render_template("checkout.html")
+    cart_session_id = session.get('cart_session_id')
+    
+    if cart_session_id:
+        cart_items = CartItem.query.filter_by(session_id=cart_session_id).all()
+        
+        if cart_items:
+            return render_template("checkout.html")
+        else:
+            flash('Your cart is empty. Please add items before checking out.', 'error')
+            return redirect(url_for('customer_interface'))
+    else:
+        flash('Your cart is empty. Please add items before checking out.', 'error')
+        return redirect(url_for('customer_interface'))
+
 
 
 @app.route('/process_checkout', methods=['GET', 'POST'])
